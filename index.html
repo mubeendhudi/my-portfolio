@@ -509,7 +509,7 @@ body.panel-open .hint{visibility:hidden}
           "position": 4,
           "item": {
             "@type": "CreativeWork",
-            "name": "Shopify Store 2",
+            "name": "She In Style",
             "description": "Shopify storefront with custom theme sections.",
             "url": "https://store-872lahl8.myshopify.com/",
             "creator": {
@@ -691,7 +691,7 @@ root.classList.add('js');
 const BADGE = '/media/badge.webp';   // self-hosted copy of the lanyard image
 
 const CASES = [
-  { img: '/assets/previews/store-audit-checker.webp', alt: 'Store Audit Checker report with an overall score, section scores and a ranked fix list',
+  { img: '/assets/previews/store-audit-checker-home.webp', alt: 'Store Audit Checker home page with the store URL field and Run audit button',
     title: 'STORE AUDIT CHECKER', rows: ['SOLO PRODUCT', 'REACT + NODE.JS', '2026'],
     key: '// store audit checker', text: '— a free audit tool that tells Shopify store owners what is slowing their store down and how to fix it.',
     link: 'https://store-audit-checker.vercel.app/', linkText: 'try it live ↗' },
@@ -708,8 +708,8 @@ const CASES = [
     key: '// myd store', text: '— a Shopify storefront with custom Liquid theme sections that the owner edits in the theme editor.',
     link: 'https://myd-store-8iycb5qv.myshopify.com/', linkText: 'open live site ↗ (password 0000)' },
   { img: '/assets/previews/she-in-style.webp', alt: 'She In Style jewellery store homepage',
-    title: 'SHOPIFY STORE 2', rows: ['SHOPIFY STOREFRONT', 'LIQUID + CSS', '2026'],
-    key: '// shopify store 2', text: '— a second storefront with custom theme sections, keyframe animations and dynamic product sections.',
+    title: 'SHE IN STYLE', rows: ['SHOPIFY STOREFRONT', 'LIQUID + CSS', '2026'],
+    key: '// she in style', text: '— a jewellery storefront with custom theme sections, keyframe animations and dynamic product sections.',
     link: 'https://store-872lahl8.myshopify.com/', linkText: 'open live site ↗ (password 0000)' }
 ];
 
@@ -1075,23 +1075,28 @@ addEventListener('wheel', e => {
   goTo(tp + d / 1300);
 }, { passive: false });
 
-let ty = 0, tx0 = 0, ty0 = 0;
+let ty = 0, tx0 = 0, ty0 = 0, touchMode = 'hero';   // touchMode: where the gesture started
 addEventListener('touchstart', e => {
   if (panel) return;
-  const t = e.touches[0]; tx0 = t.clientX; ty0 = ty = t.clientY; dragging = true;
+  const t = e.touches[0]; tx0 = t.clientX; ty0 = ty = t.clientY; dragging = true; touchMode = mode;
 }, { passive: true });
 addEventListener('touchmove', e => {
   if (panel) return;
   e.preventDefault();
   const y = e.touches[0].clientY;
-  if (mode === 'hero') goTo(tp + (ty - y) / (innerHeight * 0.75));
+  if (mode === 'hero') goTo(tp + (ty - y) / (innerHeight * 0.55));   // the scene follows the finger closely
   ty = y;
 }, { passive: false });
 addEventListener('touchend', e => {
   if (panel) return;
   dragging = false; lastInput = performance.now();
-  if (mode !== 'case') return;
   const t = e.changedTouches[0], dx = t.clientX - tx0, dy = t.clientY - ty0;
+  if (touchMode === 'hero') {
+    // a clear swipe finishes the turn in that direction instead of springing back
+    if (mode === 'hero' && Math.abs(dy) >= 30 && Math.abs(dy) >= Math.abs(dx)) goTo(dy < 0 ? 1 : 0);
+    return;
+  }
+  if (mode !== 'case') return;
   if (Math.abs(dy) >= Math.abs(dx)) { if (dy <= -40) next(); else if (dy >= 40) prev(false); }
   else { if (dx <= -40) next(); else if (dx >= 40) prev(false); }
 }, { passive: true });

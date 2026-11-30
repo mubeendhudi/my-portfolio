@@ -9,7 +9,7 @@ const PORTFOLIO = {
   name: "Mubeen Yousaf",
   role: "Frontend & Shopify Developer",
   location: "Lahore, Pakistan",
-  photo: "assets/profile-176.webp", // small copy of assets/profile.jpeg (shown at 88px)
+  photo: "assets/profile-400.jpg", // shown in the About panel and on the badge
   status: "Open to remote jobs and freelance work",
   repo: "https://github.com/mubeendhudi/my-portfolio", // "View source" link in the footer
 

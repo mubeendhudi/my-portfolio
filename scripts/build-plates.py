@@ -1,4 +1,4 @@
-"""Build the hero layers for laptop-dive from one AI-generated photo (pure PIL, no numpy).
+"""Build the hero layers for the homepage from one AI-generated photo (pure PIL, no numpy).
 
   media/hero-src.webp  1448x1086 photo: you at a desk with a laptop on a green wall.
 
@@ -9,7 +9,7 @@ Outputs:
                      wordmark can sit behind your head and the whole layer can fade out.
 
 Coordinates in the page's .frame are photo pixels; plate.jpg is placed at (-EXT_L, -EXT_T).
-Run:  python scripts/build-plates.py   (from the laptop-dive folder)
+Run:  python scripts/build-plates.py   (from the site root)
 """
 import random
 from PIL import Image

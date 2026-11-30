@@ -8,13 +8,13 @@
 # Images, icons and the CV rarely change: cache for a week, then revalidate in the background
 /assets/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/media/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
-# CSS and JS have no hashed file names, so keep the cache short
-/css/*
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+# Content file has no hashed name, so keep the cache short
 /js/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 
-# Build helper, not a page
+# Image build helper, not a page
 /scripts/*
   X-Robots-Tag: noindex

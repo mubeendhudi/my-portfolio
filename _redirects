@@ -1,2 +1,6 @@
 # Send the old Netlify subdomain to the custom domain (required by Google Search Console "Change of Address")
 https://mubeenyousaf.netlify.app/* https://mubeenyousaf.site/:splat 301!
+
+# The laptop page used to live here before it became the homepage
+/laptop-dive    /  301
+/laptop-dive/*  /  301

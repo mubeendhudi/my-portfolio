@@ -107,7 +107,7 @@ const PORTFOLIO = {
       stack: ["Shopify", "Liquid", "CSS"],
       url: "https://myd-store-8iycb5qv.myshopify.com/",
       password: "0000",
-      preview: "assets/previews/store-1.webp"
+      preview: "assets/previews/myd-store.webp"
     },
     {
       title: "Shopify Store 2",
@@ -116,7 +116,7 @@ const PORTFOLIO = {
       stack: ["Shopify", "Liquid", "CSS"],
       url: "https://store-872lahl8.myshopify.com/",
       password: "0000",
-      preview: "assets/previews/store-2.webp"
+      preview: "assets/previews/she-in-style.webp"
     }
   ],
 

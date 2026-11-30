@@ -90,7 +90,7 @@ const PORTFOLIO = {
       summary: "Responsive agency website built with HTML, CSS and JavaScript.",
       stack: ["HTML", "CSS", "JavaScript"],
       url: "https://mubeendhudi.github.io/agency-website/",
-      preview: "live"
+      preview: "assets/previews/agency-website.webp"
     },
     {
       title: "Naho Trading",
@@ -98,7 +98,7 @@ const PORTFOLIO = {
       summary: "Responsive business website for a trading company.",
       stack: ["HTML", "CSS", "JavaScript"],
       url: "https://mubeendhudi.github.io/naho-trading/",
-      preview: "live"
+      preview: "assets/previews/naho-trading.webp"
     },
     {
       title: "MYD Store",

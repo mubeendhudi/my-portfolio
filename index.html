@@ -102,7 +102,7 @@ img{user-select:none;-webkit-user-drag:none}
 .lid{width:var(--lw);height:var(--lh);left:calc(var(--lw) / -2);top:calc((var(--lt) + var(--lh)) * -1);
   transform-origin:50% 100%;transform:translateZ(calc(var(--ld) / -2)) rotateX(10deg)}
 .lid > *{position:absolute}
-/* the screen side is shown/hidden from JS: backface-visibility makes Chrome skip painting live-site iframes */
+/* the screen side is shown/hidden from JS by which way the laptop faces (see render) */
 .lid-front,.lid-back{inset:0;border-radius:14px}
 .lid-back{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .lid-front{transform:translateZ(3px);background:#0b0b0c;box-shadow:inset 0 0 0 2px #2a2a2d}
@@ -117,8 +117,6 @@ img{user-select:none;-webkit-user-drag:none}
 .scr .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0}
 .scr .media.on{opacity:1}
 /* live sites render at desktop width and are scaled to the 368x273 screen */
-.scr .site{background:#fff;overflow:hidden}
-.scr .site iframe{position:absolute;left:0;top:0;width:1280px;height:950px;border:0;transform:scale(.2875);transform-origin:0 0;pointer-events:none}
 .scr::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(115deg,rgba(255,255,255,calc(.06 + var(--glare))) 0%,rgba(255,255,255,0) 40%)}
 .scr .flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:2;pointer-events:none}
@@ -692,11 +690,11 @@ const CASES = [
     title: 'STORE AUDIT CHECKER', rows: ['SOLO PRODUCT', 'REACT + NODE.JS', '2026'],
     key: '// store audit checker', text: '— a free audit tool that tells Shopify store owners what is slowing their store down and how to fix it.',
     link: 'https://store-audit-checker.vercel.app/', linkText: 'try it live ↗' },
-  { site: 'https://mubeendhudi.github.io/agency-website/', alt: 'Agency Website, loaded live',
+  { img: '/assets/previews/agency-website.webp', alt: 'Fixelcloud agency website home page',
     title: 'AGENCY WEBSITE', rows: ['FRONTEND BUILD', 'HTML + CSS + JS', 'LIVE SITE'],
     key: '// agency website', text: '— a responsive agency website built with HTML, CSS and JavaScript.',
     link: 'https://mubeendhudi.github.io/agency-website/', linkText: 'open live site ↗' },
-  { site: 'https://mubeendhudi.github.io/naho-trading/', alt: 'Naho Trading website, loaded live',
+  { img: '/assets/previews/naho-trading.webp', alt: 'Naho Trading scrap metal website home page',
     title: 'NAHO TRADING', rows: ['FRONTEND BUILD', 'HTML + CSS + JS', 'LIVE SITE'],
     key: '// naho trading', text: '— a responsive business website for a trading company.',
     link: 'https://mubeendhudi.github.io/naho-trading/', linkText: 'open live site ↗' },
@@ -737,7 +735,7 @@ mBadgeInner.removeAttribute('id');
 mBadge.appendChild(mBadgeInner);
 const wms = [wm, $('mwm')], scripts = [script, $('mscript')], badges = [badge, mBadgeInner];
 
-/* each case is a screenshot (img) or a live site (site, shown in a scaled iframe) */
+/* project dots + one screenshot per project on the laptop screen */
 const dotEls = CASES.map((c, i) => {
   const b = document.createElement('button');
   b.type = 'button'; b.setAttribute('aria-label', `Project ${i + 1}: ${c.title}`); b.title = c.title;
@@ -745,35 +743,15 @@ const dotEls = CASES.map((c, i) => {
   $('dots').appendChild(b);
   return b;
 });
-const media = CASES.map((c, i) => {
-  let el;
-  if (c.site) {
-    el = document.createElement('div');
-    el.className = 'media site';
-    const f = document.createElement('iframe');
-    f.title = c.alt; f.tabIndex = -1; f.setAttribute('scrolling', 'no');
-    f.addEventListener('load', () => kick(el));
-    el.appendChild(f);
-  } else {
-    el = document.createElement('img');
-    el.className = 'media'; el.alt = c.alt; el.decoding = 'async';
-  }
+const media = CASES.map(c => {
+  const el = document.createElement('img');
+  el.className = 'media'; el.alt = c.alt; el.decoding = 'async';
   scr.insertBefore(el, flash);
   return el;
 });
 CASES.forEach(c => { c.slug = c.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); });
-const ensure = i => {
-  const el = media[i], c = CASES[i];
-  if (c.site) { const f = el.firstChild; if (!f.getAttribute('src')) f.src = c.site; }
-  else if (!el.getAttribute('src')) el.src = c.img;
-};
+const ensure = i => { if (!media[i].getAttribute('src')) media[i].src = CASES[i].img; };
 ensure(0); media[0].classList.add('on');
-/* Chrome does not paint a cross-origin iframe inside the 3D laptop until its box is re-attached,
-   so re-attach a live-site screen whenever it becomes the visible one */
-function kick(el) {
-  if (!el.classList.contains('site') || !el.classList.contains('on')) return;
-  el.style.display = 'none'; void el.offsetHeight; el.style.display = '';
-}
 
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const E = 'cubic-bezier(.2,.8,.2,1)', EIN = 'cubic-bezier(.5,0,.75,0)';
@@ -901,7 +879,7 @@ function render(p) {
   dshadow.style.transform = `translateX(${cx - G.CX}px)`;
   const cosY = Math.cos(yaw * Math.PI / 180), facing = Math.abs(cosY);
   const front = cosY > 0;
-  if (front !== lidFront._front) { lidFront.style.visibility = front ? 'visible' : 'hidden'; lidFront._front = front; if (front) kick(media[idx]); }
+  if (front !== lidFront._front) { lidFront.style.visibility = front ? 'visible' : 'hidden'; lidFront._front = front; }
   lap.style.setProperty('--shade', (0.32 * (1 - facing)).toFixed(3));
   lap.style.setProperty('--glare', (0.08 * Math.sin(yaw * Math.PI / 180) ** 2).toFixed(3));
 
@@ -977,7 +955,6 @@ function arriveCase() {
   setHash('#project/' + CASES[idx].slug);
   wheelLock = performance.now() + 900;          // swallow trackpad momentum from the dive
   fillCase(idx);
-  kick(media[idx]);
   anim(flash, [{ opacity: 0 }, { opacity: .45 }, { opacity: 0 }], { duration: 600, easing: 'ease-out' });
   caseIn(true);
   ensure((idx + 1) % CASES.length);
@@ -1001,7 +978,6 @@ async function swapTo(n) {
   idx = n; fillCase(n);
   anim(flash, [{ opacity: 0 }, { opacity: .35 }, { opacity: 0 }], { duration: 420, easing: 'ease-out' });
   nw.classList.add('on');
-  kick(nw);
   const a = anim(nw, [{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 500 });
   a.finished.then(() => a.cancel()).catch(() => {});
   caseIn(false);

@@ -121,7 +121,7 @@ img{user-select:none;-webkit-user-drag:none}
 .scr .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0}
 .scr .media.on{opacity:1}
 .scr::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(115deg,rgba(255,255,255,calc(.06 + var(--glare))) 0%,rgba(255,255,255,0) 40%)}
+  background:linear-gradient(115deg,rgba(255,255,255,calc(.025 + var(--glare))) 0%,rgba(255,255,255,0) 32%)}
 .scr .flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:2;pointer-events:none}
 .lid-front .cam{position:absolute;left:50%;top:15px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#26272b}
 body.is-case .lid-front{pointer-events:auto;cursor:pointer}
@@ -689,15 +689,15 @@ root.classList.add('js');
 const BADGE = '/media/badge.webp';   // self-hosted copy of the lanyard image
 
 const CASES = [
-  { img: '/assets/previews/store-audit-checker-home.webp', alt: 'Store Audit Checker home page with the store URL field and Run audit button',
+  { img: '/assets/previews/store-audit-checker-hd.webp', alt: 'Store Audit Checker home page with the store URL field and Run audit button',
     title: 'STORE AUDIT CHECKER', rows: ['SOLO PRODUCT', 'REACT + NODE.JS', '2026'],
     key: '// store audit checker', text: '— a free audit tool that tells Shopify store owners what is slowing their store down and how to fix it.',
     link: 'https://store-audit-checker.vercel.app/', linkText: 'try it live ↗' },
-  { img: '/assets/previews/agency-website.webp', alt: 'Fixelcloud agency website home page',
+  { img: '/assets/previews/agency-website-hd.webp', alt: 'Fixelcloud agency website home page',
     title: 'AGENCY WEBSITE', rows: ['FRONTEND BUILD', 'HTML + CSS + JS', 'LIVE SITE'],
     key: '// agency website', text: '— a responsive agency website built with HTML, CSS and JavaScript.',
     link: 'https://mubeendhudi.github.io/agency-website/', linkText: 'open live site ↗' },
-  { img: '/assets/previews/naho-trading.webp', alt: 'Naho Trading scrap metal website home page',
+  { img: '/assets/previews/naho-trading-hd.webp', alt: 'Naho Trading scrap metal website home page',
     title: 'NAHO TRADING', rows: ['FRONTEND BUILD', 'HTML + CSS + JS', 'LIVE SITE'],
     key: '// naho trading', text: '— a responsive business website for a trading company.',
     link: 'https://mubeendhudi.github.io/naho-trading/', linkText: 'open live site ↗' },

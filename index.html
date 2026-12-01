@@ -77,24 +77,28 @@ img{user-select:none;-webkit-user-drag:none}
 .badge .row b{font-weight:600}
 .badge .hit{position:absolute;left:160px;top:470px;width:262px;height:440px;pointer-events:auto;cursor:grab}
 
-/* ---------- CSS 3D laptop ---------- */
+/* ---------- CSS 3D laptop ----------
+   Built at 3x size (every length below is 3x the visible size) and scaled back down by .persp.
+   Chrome rasterizes perspective-transformed layers at their own pixel size, so a 368px-wide screen
+   was drawn at 368px and stretched when the camera zooms in (blurry screenshots). At 3x it is drawn
+   at ~1100px and only ever shrunk, so the screenshots stay sharp. */
 .dshadow{left:690px;top:948px;width:540px;height:80px;z-index:2;opacity:0;pointer-events:none;
   background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.42) 0%,rgba(0,0,0,.18) 55%,rgba(0,0,0,0) 100%)}
-.persp{left:0;top:0;width:1448px;height:1086px;z-index:3;opacity:0;pointer-events:none;
-  perspective:2000px;perspective-origin:724px 600px;transform-origin:958px 1000px}
+.persp{left:0;top:0;width:4344px;height:3258px;z-index:3;opacity:0;pointer-events:none;
+  perspective:6000px;perspective-origin:2172px 1800px;transform-origin:0 0;transform:scale(.33333)}
 .lap{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;
-  --lw:392px;--lh:310px;--ld:270px;--lt:10px;--shade:0;--glare:0}
+  --lw:1176px;--lh:930px;--ld:810px;--lt:30px;--shade:0;--glare:0}
 .lap > div{position:absolute;transform-style:preserve-3d}
-.base{width:var(--lw);height:var(--ld);left:calc(var(--lw) / -2);top:calc(var(--ld) / -2);border-radius:14px;
+.base{width:var(--lw);height:var(--ld);left:calc(var(--lw) / -2);top:calc(var(--ld) / -2);border-radius:42px;
   transform:translateY(calc(var(--lt) * -1)) rotateX(90deg);
   background:linear-gradient(180deg,#c9c6ce 0%,#bfbcc4 60%,#b2afb7 100%)}
-.base .kb{position:absolute;left:26px;right:26px;top:20px;height:116px;border-radius:6px;background-color:#1d1e21;
-  background-image:repeating-linear-gradient(180deg,transparent 0 20px,#121315 20px 23px),
-                   repeating-linear-gradient(90deg,#2c2d31 0 21px,#121315 21px 24px)}
-.base .tpad{position:absolute;left:50%;width:132px;margin-left:-66px;top:152px;height:88px;border-radius:9px;
-  background:#c3c0c8;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.base .kb{position:absolute;left:78px;right:78px;top:60px;height:348px;border-radius:18px;background-color:#1d1e21;
+  background-image:repeating-linear-gradient(180deg,transparent 0 60px,#121315 60px 69px),
+                   repeating-linear-gradient(90deg,#2c2d31 0 63px,#121315 63px 72px)}
+.base .tpad{position:absolute;left:50%;width:396px;margin-left:-198px;top:456px;height:264px;border-radius:27px;
+  background:#c3c0c8;box-shadow:inset 0 0 0 3px rgba(0,0,0,.08)}
 .base-f,.base-b{width:var(--lw);height:var(--lt);left:calc(var(--lw) / -2);top:calc(var(--lt) * -1)}
-.base-f{transform:translateZ(calc(var(--ld) / 2));background:linear-gradient(#b9b6be,#99969e);border-radius:0 0 9px 9px}
+.base-f{transform:translateZ(calc(var(--ld) / 2));background:linear-gradient(#b9b6be,#99969e);border-radius:0 0 27px 27px}
 .base-b{transform:translateZ(calc(var(--ld) / -2)) rotateY(180deg);background:#a19ea6}
 .base-l,.base-r{width:var(--ld);height:var(--lt);left:calc(var(--ld) / -2);top:calc(var(--lt) * -1);background:#a6a3ab}
 .base-l{transform:translateX(calc(var(--lw) / -2)) rotateY(-90deg)}
@@ -103,31 +107,30 @@ img{user-select:none;-webkit-user-drag:none}
   transform-origin:50% 100%;transform:translateZ(calc(var(--ld) / -2)) rotateX(10deg)}
 .lid > *{position:absolute}
 /* the screen side is shown/hidden from JS by which way the laptop faces (see render) */
-.lid-front,.lid-back{inset:0;border-radius:14px}
+.lid-front,.lid-back{inset:0;border-radius:42px}
 .lid-back{backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.lid-front{transform:translateZ(3px);background:#0b0b0c;box-shadow:inset 0 0 0 2px #2a2a2d}
-.lid-back{transform:rotateY(180deg) translateZ(3px);overflow:hidden;
+.lid-front{transform:translateZ(9px);background:#0b0b0c;box-shadow:inset 0 0 0 6px #2a2a2d}
+.lid-back{transform:rotateY(180deg) translateZ(9px);overflow:hidden;
   background:linear-gradient(170deg,#c5bfc6 0%,#b7b1b9 45%,#a29daa 100%)}
 .lid-back::after{content:'';position:absolute;inset:0;background:#000;opacity:var(--shade)}
-.lid-t{left:14px;right:14px;top:-3px;height:6px;transform:rotateX(90deg);background:#3a3a3e;border-radius:3px}
-.lid-l,.lid-r{top:14px;bottom:14px;width:6px;background:#9e9ba3}
-.lid-l{left:-3px;transform:rotateY(-90deg)}
-.lid-r{right:-3px;transform:rotateY(90deg)}
-.scr{position:absolute;left:12px;right:12px;top:13px;bottom:24px;border-radius:4px;overflow:hidden;background:#000}
+.lid-t{left:42px;right:42px;top:-9px;height:18px;transform:rotateX(90deg);background:#3a3a3e;border-radius:9px}
+.lid-l,.lid-r{top:42px;bottom:42px;width:18px;background:#9e9ba3}
+.lid-l{left:-9px;transform:rotateY(-90deg)}
+.lid-r{right:-9px;transform:rotateY(90deg)}
+.scr{position:absolute;left:36px;right:36px;top:39px;bottom:72px;border-radius:12px;overflow:hidden;background:#000}
 .scr .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0}
 .scr .media.on{opacity:1}
-/* live sites render at desktop width and are scaled to the 368x273 screen */
 .scr::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(115deg,rgba(255,255,255,calc(.06 + var(--glare))) 0%,rgba(255,255,255,0) 40%)}
 .scr .flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:2;pointer-events:none}
-.lid-front .cam{position:absolute;left:50%;top:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#26272b}
+.lid-front .cam{position:absolute;left:50%;top:15px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#26272b}
 body.is-case .lid-front{pointer-events:auto;cursor:pointer}
 
 /* ---------- viewport UI ---------- */
 .ui{position:fixed;inset:0;z-index:20;pointer-events:none}
 .ui > *{position:absolute}
 .tag{pointer-events:auto;display:inline-flex;align-items:center;background:#fff;color:var(--ink);text-decoration:none;
-  font-family:'Inter Tight';font-weight:650;font-size:max(13px,calc(16.5 * var(--n)));letter-spacing:-.02em;
+  font-family:'Inter Tight';font-weight:700;font-size:max(12px,calc(14.5 * var(--n)));letter-spacing:.06em;text-transform:uppercase;
   height:max(32px,calc(37 * var(--n)));padding:0 max(14px,calc(18 * var(--n)));white-space:nowrap;
   box-shadow:0 calc(3 * var(--n)) 0 rgba(0,0,0,.18),0 calc(6 * var(--n)) calc(14 * var(--n)) rgba(0,0,0,.18);
   transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility .3s}
@@ -215,7 +218,7 @@ body.is-case .nav-case.dim{opacity:.45}
   .m-fx{left:0;top:0;width:100%;height:100%;pointer-events:none}
   .m-fx > *{position:absolute}
 
-  .tag{font-size:13px;height:30px;padding:0 12px}
+  .tag{font-size:11.5px;height:30px;padding:0 11px}
   .t1{display:none}   /* phones: 'back to start' and swiping cover going home */
   .t3{top:12px}
   .t4{right:12px;top:12px}
@@ -712,7 +715,8 @@ const CASES = [
    Start pose matches the laptop in the photo (screen facing away from us, toward the desk chair).
    The photo's laptop is not geometrically exact, so a 2D skew that fades out early hides the gap. */
 const G = {
-  P: 2000, OX: 724, OY: 600,           // perspective distance + vanishing point (= CSS on .persp)
+  P: 2000, OX: 724, OY: 600,           // perspective distance + vanishing point (CSS on .persp is these x3)
+  K: 3,                                // the 3D laptop is built at 3x and scaled down (sharp screenshots)
   CX: 958, CY: 1002, CZ: -135,         // base centre on the desk (start)
   CX1: 724,                            // end x: slides under the camera so it ends square-on
   W: 392, HL: 310, D: 270, T: 10, TILT: 10,
@@ -874,8 +878,9 @@ function render(p) {
   const yaw = G.YAW0 * (1 - turn);
   const cx = G.CX + (G.CX1 - G.CX) * turn;
   const sk = G.SK0 * (1 - seg(p, 0.06, 0.55));
-  persp.style.transform = `skewX(${sk}deg)`;
-  lap.style.transform = `translate3d(${cx}px,${G.CY}px,${G.CZ}px) rotateY(${yaw}deg)`;
+  // shrink the 3x laptop back to frame units, then skew around the laptop's foot (958,1000)
+  persp.style.transform = `translate(958px,1000px) skewX(${sk}deg) translate(-958px,-1000px) scale(${1 / G.K})`;
+  lap.style.transform = `translate3d(${cx * G.K}px,${G.CY * G.K}px,${G.CZ * G.K}px) rotateY(${yaw}deg)`;
   dshadow.style.transform = `translateX(${cx - G.CX}px)`;
   const cosY = Math.cos(yaw * Math.PI / 180), facing = Math.abs(cosY);
   const front = cosY > 0;
@@ -1233,7 +1238,15 @@ $('t5').addEventListener('click', () => openPanel(pAbout));
 })();
 renderPanels();
 
-function layout() { computePoses(); fitHero(); fitTitle(); dirty = true; wake(); }
+/* nav: keep an even gap between tags whatever their text width (uppercase, fonts loading) */
+function placeNav() {
+  const gap = Math.max(10, 18 * Math.min(innerWidth / 1440, innerHeight / 900));
+  const t1 = $('t1'), t3 = $('t3'), t4 = $('t4'), t5 = $('t5');
+  if (getComputedStyle(t1).display !== 'none') t1.style.left = (t5.offsetLeft + t5.offsetWidth + gap) + 'px';
+  t3.style.right = (innerWidth - t4.offsetLeft + gap) + 'px';
+}
+function layout() { placeNav(); computePoses(); fitHero(); fitTitle(); dirty = true; wake(); }
+if (document.fonts) document.fonts.ready.then(placeNav);
 addEventListener('resize', layout);
 
 /* ?p=0.5 freezes the scene at that scroll position (for checking frames) */

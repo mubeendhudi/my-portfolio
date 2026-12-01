@@ -187,7 +187,7 @@ body.is-case .dots{opacity:1;visibility:visible;pointer-events:auto}
 .dots button:hover{background:rgba(255,255,255,.75)}
 .dots button[aria-current="true"]{width:26px;background:#fff}
 
-.nav-case{bottom:calc(150 * var(--n));display:flex;flex-direction:column;align-items:center;gap:calc(9 * var(--n));
+.nav-case{bottom:var(--ncb,calc(150 * var(--n)));display:flex;flex-direction:column;align-items:center;gap:calc(9 * var(--n));
   opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility .3s}
 .nav-case.prev{left:calc(95 * var(--n))}
 .nav-case.next{right:calc(95 * var(--n))}
@@ -196,7 +196,7 @@ body.is-case .nav-case.dim{opacity:.45}
 .nav-case .c{width:max(44px,calc(50 * var(--n)));height:max(44px,calc(50 * var(--n)));border-radius:50%;border:1.6px solid rgba(255,255,255,.9);
   display:grid;place-items:center;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s}
 .nav-case .c svg{width:calc(24 * var(--n));height:calc(24 * var(--n));fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.nav-case .l{font-weight:600;font-size:max(13px,calc(15 * var(--n)));line-height:1.05;text-align:center}
+.nav-case .l{font-weight:600;font-size:max(13px,calc(15 * var(--n)));line-height:1.05;text-align:center;color:var(--green-800)}   /* dark: the labels sit on the white desk */
 .nav-case.next .c{background:#fff;color:var(--green-800)}
 .nav-case.next:hover .c{background:var(--mint)}
 .nav-case:hover .c{transform:scale(1.08)}
@@ -813,6 +813,9 @@ function computePoses() {
     cs = Math.min(0.5 * W / box.w, (bot - top) / box.h);
     const sx = 0.46 * W, sy = (top + bot) / 2;        // where the laptop centre lands (left of the ticket)
     hero.case = { s: cs, fx: box.cx - (sx - W / 2) / cs, fy: box.cy - (sy - H / 2) / cs };
+    // prev/next labels are dark text: keep them below the desk edge (photo y=937) in the project view
+    const deskTop = H / 2 + (937 - hero.case.fy) * cs, labelH = $('prevL').offsetHeight || 32;
+    root.style.setProperty('--ncb', Math.max(8, Math.min(150 * u, H - deskTop - 10 - labelH)) + 'px');
   } else {
     // hero: you and the laptop fill more of the width, but never run into the hero copy above
     const ms = $('mscript');

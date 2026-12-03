@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://mubeenyousaf.site/sitemap.xml
+
+# Text summary of this portfolio for AI assistants
+# https://mubeenyousaf.site/llms.txt

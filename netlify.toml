@@ -1,3 +1,4 @@
-# Static site: no build step. Netlify serves the repository root as it is.
+# Static site. The only build step writes js/data.js content into index.html (no dependencies).
 [build]
   publish = "."
+  command = "node scripts/prerender.js"

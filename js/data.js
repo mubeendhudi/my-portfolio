@@ -1,6 +1,7 @@
 /* ==========================================================
    PORTFOLIO CONTENT
-   Edit only this file to update your portfolio.
+   Edit only this file to update your portfolio, then run: node scripts/prerender.js
+   (Netlify also runs it on deploy) so search engines see the new text.
    - Add a project: copy one object inside `projects` and edit it.
    - Add a skill: add a string to an `items` list.
    - Leave a project `links` list empty ([]) if it has no public link.

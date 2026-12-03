@@ -1,0 +1,30 @@
+# Mubeen Yousaf — Frontend & Shopify Developer
+
+> Mubeen Yousaf is a frontend and Shopify developer in Lahore, Pakistan. He builds custom Shopify themes and Liquid sections, responsive websites and React apps, and is open to remote jobs and freelance projects.
+
+The portfolio is a single page at https://mubeenyousaf.site/. The About panel (https://mubeenyousaf.site/#about) lists skills, experience and projects; the Contact panel (https://mubeenyousaf.site/#contact) has a message form.
+
+## Projects
+
+- [Store Audit Checker](https://store-audit-checker.vercel.app/): free tool, designed and built solo in 2026, that audits a whole Shopify store (speed, Core Web Vitals, SEO, images, mobile, accessibility) and returns a score out of 100 with a prioritised list of fixes. React 19, Vite, Node.js, Express 5, PageSpeed Insights API.
+- [Agency Website](https://mubeendhudi.github.io/agency-website/): responsive agency website, HTML, CSS and JavaScript.
+- [Naho Trading](https://mubeendhudi.github.io/naho-trading/): responsive business website for a trading company.
+- [MYD Store](https://myd-store-8iycb5qv.myshopify.com/): Shopify storefront with custom Liquid theme sections (store password 0000).
+- [She In Style](https://store-872lahl8.myshopify.com/): Shopify jewellery storefront with custom theme sections (store password 0000).
+
+## Skills
+
+- Working with: HTML5, CSS3, JavaScript (ES6+), React.js, Shopify themes, Liquid, responsive layouts, Figma to code, Git and GitHub
+- Learning next: Node.js and Express, PostgreSQL and MongoDB, Shopify app development (Remix, GraphQL), AWS and Docker
+
+## Experience and education
+
+- Frontend Developer Intern, Fixelcloud (2026): responsive interfaces with HTML, CSS, JavaScript and Liquid; Figma designs to production code; Shopify theme customization.
+- BS in Information Technology, The Islamia University of Bahawalpur (2022–2026)
+
+## Contact
+
+- [CV (PDF)](https://mubeenyousaf.site/assets/Mubeen%20Yousaf%20Dev.pdf)
+- [LinkedIn](https://www.linkedin.com/in/mubeen-yousaf/)
+- [GitHub](https://github.com/mubeendhudi)
+- Email: mubeenyousaf577@gmail.com

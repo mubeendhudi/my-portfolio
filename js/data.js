@@ -131,6 +131,7 @@ const PORTFOLIO = {
     phone: "+92 303 6994048",
     linkedin: "https://www.linkedin.com/in/mubeen-yousaf/",
     github: "https://github.com/mubeendhudi",
+    fiverr: "https://www.fiverr.com/mubeenusaf",
     cv: "assets/Mubeen Yousaf Dev.pdf", // put your CV PDF in the assets folder with this name
     formKey: "514031c6-f51a-479a-bde9-2ad550df5b59",
     // Optional: Google Ads conversion, e.g. "AW-123456789/AbCdEfGh". Leave "" until Ads is set up.

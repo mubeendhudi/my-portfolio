@@ -44,7 +44,8 @@ const Panels = (() => {
       ['email', `mailto:${c.email}`, c.email],
       ['phone', `tel:${tel}`, c.phone],
       ['linkedin', c.linkedin, c.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')],
-      ['github', c.github, c.github.replace(/^https?:\/\//, '')]
+      ['github', c.github, c.github.replace(/^https?:\/\//, '')],
+      ['fiverr', c.fiverr, c.fiverr.replace(/^https?:\/\/(www\.)?/, '')]
     ].map(([k, href, label]) => `<li><span>${k}</span><a href="${esc(href)}"${href.startsWith('http') ? ' target="_blank" rel="noopener me"' : ''}>${esc(label)}</a></li>`).join('');
   }
 

@@ -11,12 +11,12 @@ const PORTFOLIO = {
   role: "Frontend & Shopify Developer",
   location: "Lahore, Pakistan",
   photo: "assets/profile-400.jpg", // shown in the About panel and on the badge
-  status: "Open to remote jobs and freelance work",
+  status: "Open to remote jobs and freelance work worldwide",
   repo: "https://github.com/mubeendhudi/my-portfolio", // "View source" link in the footer
 
   heroTitle: "I build Shopify storefronts and fast, responsive interfaces",
   heroIntro:
-    "I'm a frontend developer working with HTML, CSS, JavaScript, React and Liquid. I'm open to remote jobs and freelance projects, and I'm learning full-stack development next.",
+    "I'm a frontend developer working with HTML, CSS, JavaScript, React and Liquid. I'm open to remote jobs and freelance projects from the US, UK, Europe, the Gulf and anywhere else, and I'm learning full-stack development next.",
 
   about: [
     "I turn Figma designs into clean, production-ready code. At Fixelcloud I customized Shopify theme sections, fixed UI bugs and tuned pages for speed and cross-browser consistency.",

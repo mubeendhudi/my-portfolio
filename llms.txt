@@ -1,6 +1,6 @@
 # Mubeen Yousaf — Frontend & Shopify Developer
 
-> Mubeen Yousaf is a frontend and Shopify developer in Lahore, Pakistan. He builds custom Shopify themes and Liquid sections, responsive websites and React apps, and is open to remote jobs and freelance projects.
+> Mubeen Yousaf is a frontend and Shopify developer in Lahore, Pakistan. He builds custom Shopify themes and Liquid sections, responsive websites and React apps, and is open to remote jobs and freelance projects from clients worldwide, including the US, UK, Europe and the Gulf.
 
 The portfolio is a single page at https://mubeenyousaf.site/. The About panel (https://mubeenyousaf.site/#about) lists skills, experience and projects; the Contact panel (https://mubeenyousaf.site/#contact) has a message form.
 

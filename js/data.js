@@ -102,6 +102,24 @@ const PORTFOLIO = {
       preview: "assets/previews/naho-trading-hd.webp"
     },
     {
+      title: "OFFSTAGE",
+      type: "Shopify",
+      summary: "Custom Shopify OS 2.0 fashion theme built from scratch. \"Try the Look\" is a shoppable runway: six models rotate on a 3D ring and every piece they wear can be added to the bag from the sidebar. A Luma Optics eyewear capsule reuses the same section in a face-focused portrait mode.",
+      stack: ["Shopify Liquid", "OS 2.0", "CSS", "JavaScript (Web Components)", "Ajax Cart API", "Python"],
+      url: "https://offstage-fzix7vvc.myshopify.com/",
+      password: "0000",
+      preview: "assets/previews/offstage-hd.webp"
+    },
+    {
+      title: "Spine & Static",
+      type: "Shopify",
+      summary: "Custom Shopify OS 2.0 theme for a fictional VHS film label. The hero is an endless 3D tape shelf in CSS 3D with spring physics (drag, wheel, keyboard, decade filters); the active tape turns to show its cover and can be added to the cart without leaving the page. Every section is editable in the theme editor and passes Theme Check with 0 offenses.",
+      stack: ["Shopify Liquid", "OS 2.0", "CSS 3D", "JavaScript", "SVG filters", "Shopify CLI"],
+      url: "https://spine-and-static.myshopify.com/",
+      password: "0000",
+      preview: "assets/previews/spine-and-static-hd.webp"
+    },
+    {
       title: "MYD Store",
       type: "Shopify",
       summary: "Shopify storefront with custom theme sections.",

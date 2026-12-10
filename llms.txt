@@ -7,12 +7,12 @@ The portfolio is a single page at https://mubeenyousaf.site/. The About panel (h
 ## Projects
 
 - [Store Audit Checker](https://store-audit-checker.vercel.app/): free tool, designed and built solo in 2026, that audits a whole Shopify store (speed, Core Web Vitals, SEO, images, mobile, accessibility) and returns a score out of 100 with a prioritised list of fixes. React 19, Vite, Node.js, Express 5, PageSpeed Insights API.
-- [Agency Website](https://mubeendhudi.github.io/agency-website/): responsive agency website, HTML, CSS and JavaScript.
-- [Naho Trading](https://mubeendhudi.github.io/naho-trading/): responsive business website for a trading company.
+- [Kiln & Crema](https://kiln-and-crema.mubeenyousaf577.workers.dev): concept project, a landing page for a fictional specialty coffee roaster (not a real business). React, Vite, CSS, React Bits, GSAP; original SVG illustration and an accessible roast selector. [Source code](https://github.com/mubeendhudi/kiln-and-crema).
 - [OFFSTAGE](https://offstage-fzix7vvc.myshopify.com/): custom Shopify OS 2.0 fashion theme built from scratch; "Try the Look" is a shoppable 3D runway, plus a Luma Optics eyewear capsule. Liquid, CSS, vanilla JS Web Components, Ajax Cart API (store password 0000).
-- [Spine & Static](https://spine-and-static.myshopify.com/): custom Shopify OS 2.0 theme for a VHS film label with an endless 3D tape shelf hero (CSS 3D, spring physics) and in-hero add-to-cart; 0 Theme Check offenses (store password 0000).
-- [MYD Store](https://myd-store-8iycb5qv.myshopify.com/): Shopify storefront with custom Liquid theme sections (store password 0000).
+- [Agency Website](https://mubeendhudi.github.io/agency-website/): responsive agency website, HTML, CSS and JavaScript.
 - [She In Style](https://store-872lahl8.myshopify.com/): Shopify jewellery storefront with custom theme sections (store password 0000).
+- [Spine & Static](https://spine-and-static.myshopify.com/): custom Shopify OS 2.0 theme for a VHS film label with an endless 3D tape shelf hero (CSS 3D, spring physics) and in-hero add-to-cart; 0 Theme Check offenses (store password 0000).
+- [Naho Trading](https://mubeendhudi.github.io/naho-trading/): responsive business website for a trading company.
 
 ## Skills
 

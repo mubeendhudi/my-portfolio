@@ -15,7 +15,7 @@ const Panels = (() => {
     const work = D.projects.map(x => `<li><span class="when">${esc(x.year)}</span><div><b>${esc(x.title)}</b>
     <p>${esc(x.summary)}</p><ul>${x.points.map(pt => `<li>${esc(pt)}</li>`).join('')}</ul>${chips(x.stack)}</div></li>`).join('');
     const live = D.liveProjects.map(x => `<li><span class="when">${esc(x.type)}</span><div><b>${esc(x.title)}</b>
-    <p>${esc(x.summary)}</p>${chips(x.stack)}<a class="p-out" href="${esc(x.url)}" target="_blank" rel="noopener">Open ${esc(x.title)} ↗</a>${x.password ? ` <span class="where">(password ${esc(x.password)})</span>` : ''}</div></li>`).join('');
+    <p>${esc(x.summary)}</p>${chips(x.stack)}<a class="p-out" href="${esc(x.url)}" target="_blank" rel="noopener">Open ${esc(x.title)} ↗</a>${x.source ? ` <a class="p-out" href="${esc(x.source)}" target="_blank" rel="noopener">Source code ↗</a>` : ''}${x.password ? ` <span class="where">(password ${esc(x.password)})</span>` : ''}</div></li>`).join('');
     return `
     <section class="p-sec">
       <div class="p-me"><img src="/${esc(D.photo)}" alt="${esc(D.name)}" width="72" height="72" loading="lazy">

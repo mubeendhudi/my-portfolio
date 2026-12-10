@@ -86,20 +86,13 @@ const PORTFOLIO = {
      password: only for password-protected Shopify stores. Remove the line if none. */
   liveProjects: [
     {
-      title: "Agency Website",
-      type: "Frontend",
-      summary: "Responsive agency website built with HTML, CSS and JavaScript.",
-      stack: ["HTML", "CSS", "JavaScript"],
-      url: "https://mubeendhudi.github.io/agency-website/",
-      preview: "assets/previews/agency-website-hd.webp"
-    },
-    {
-      title: "Naho Trading",
-      type: "Frontend",
-      summary: "Responsive business website for a trading company.",
-      stack: ["HTML", "CSS", "JavaScript"],
-      url: "https://mubeendhudi.github.io/naho-trading/",
-      preview: "assets/previews/naho-trading-hd.webp"
+      title: "Kiln & Crema",
+      type: "Concept",
+      summary: "Concept landing page for a fictional specialty coffee roaster, built as a design and front-end showcase (not a real business). Warm editorial style with an original SVG latte-art illustration, animated React Bits components, and an accessible Light / Medium / Dark roast selector with arrow-key, Home and End support. Responsive from 360px up and respects prefers-reduced-motion.",
+      stack: ["React", "Vite", "CSS", "React Bits", "GSAP", "Motion"],
+      url: "https://kiln-and-crema.mubeenyousaf577.workers.dev",
+      source: "https://github.com/mubeendhudi/kiln-and-crema",
+      preview: "assets/previews/kiln-and-crema-hd.webp"
     },
     {
       title: "OFFSTAGE",
@@ -111,22 +104,12 @@ const PORTFOLIO = {
       preview: "assets/previews/offstage-hd.webp"
     },
     {
-      title: "Spine & Static",
-      type: "Shopify",
-      summary: "Custom Shopify OS 2.0 theme for a fictional VHS film label. The hero is an endless 3D tape shelf in CSS 3D with spring physics (drag, wheel, keyboard, decade filters); the active tape turns to show its cover and can be added to the cart without leaving the page. Every section is editable in the theme editor and passes Theme Check with 0 offenses.",
-      stack: ["Shopify Liquid", "OS 2.0", "CSS 3D", "JavaScript", "SVG filters", "Shopify CLI"],
-      url: "https://spine-and-static.myshopify.com/",
-      password: "0000",
-      preview: "assets/previews/spine-and-static-hd.webp"
-    },
-    {
-      title: "MYD Store",
-      type: "Shopify",
-      summary: "Shopify storefront with custom theme sections.",
-      stack: ["Shopify", "Liquid", "CSS"],
-      url: "https://myd-store-8iycb5qv.myshopify.com/",
-      password: "0000",
-      preview: "assets/previews/myd-store.webp"
+      title: "Agency Website",
+      type: "Frontend",
+      summary: "Responsive agency website built with HTML, CSS and JavaScript.",
+      stack: ["HTML", "CSS", "JavaScript"],
+      url: "https://mubeendhudi.github.io/agency-website/",
+      preview: "assets/previews/agency-website-hd.webp"
     },
     {
       title: "She In Style",
@@ -136,6 +119,23 @@ const PORTFOLIO = {
       url: "https://store-872lahl8.myshopify.com/",
       password: "0000",
       preview: "assets/previews/she-in-style.webp"
+    },
+    {
+      title: "Spine & Static",
+      type: "Shopify",
+      summary: "Custom Shopify OS 2.0 theme for a fictional VHS film label. The hero is an endless 3D tape shelf in CSS 3D with spring physics (drag, wheel, keyboard, decade filters); the active tape turns to show its cover and can be added to the cart without leaving the page. Every section is editable in the theme editor and passes Theme Check with 0 offenses.",
+      stack: ["Shopify Liquid", "OS 2.0", "CSS 3D", "JavaScript", "SVG filters", "Shopify CLI"],
+      url: "https://spine-and-static.myshopify.com/",
+      password: "0000",
+      preview: "assets/previews/spine-and-static-hd.webp"
+    },
+    {
+      title: "Naho Trading",
+      type: "Frontend",
+      summary: "Responsive business website for a trading company.",
+      stack: ["HTML", "CSS", "JavaScript"],
+      url: "https://mubeendhudi.github.io/naho-trading/",
+      preview: "assets/previews/naho-trading-hd.webp"
     }
   ],
 

@@ -108,7 +108,7 @@ const PORTFOLIO = {
       type: "Frontend",
       summary: "Responsive agency website built with HTML, CSS and JavaScript.",
       stack: ["HTML", "CSS", "JavaScript"],
-      url: "https://mubeendhudi.github.io/agency-website/",
+      url: "https://agency-website.mubeenyousaf577.workers.dev/",
       preview: "assets/previews/agency-website-hd.webp"
     },
     {

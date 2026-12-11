@@ -86,6 +86,13 @@ const PORTFOLIO = {
      password: only for password-protected Shopify stores. Remove the line if none. */
   liveProjects: [
     {
+      title: "Quran Habit",
+      type: "Android app",
+      summary: "Mobile app that turns Quran reading into a daily habit: tiny daily goals, a live progress ring, streaks that forgive a missed day with freezes, and a weekly leaderboard with friends. Offline-first with Hive, Supabase Auth and Postgres with Row Level Security, and an installable Android APK. Case study and download on its own page.",
+      stack: ["Flutter", "Dart", "Riverpod", "Hive", "Supabase", "Android"],
+      url: "/quran-habit/"
+    },
+    {
       title: "Kiln & Crema",
       type: "Concept",
       summary: "Concept landing page for a fictional specialty coffee roaster, built as a design and front-end showcase (not a real business). Warm editorial style with an original SVG latte-art illustration, animated React Bits components, and an accessible Light / Medium / Dark roast selector with arrow-key, Home and End support. Responsive from 360px up and respects prefers-reduced-motion.",

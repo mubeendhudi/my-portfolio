@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quran Habit: Flutter and Supabase Quran habit app | Mubeen Yousaf</title>
+<meta name="description" content="Case study of Quran Habit, an Android app built with Flutter and Supabase that turns Quran reading into a daily habit with small goals, forgiving streaks and friends. Includes an APK download.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mubeenyousaf.site/quran-habit/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/quran-habit/logo.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Quran Habit: a Flutter and Supabase app for daily Quran reading">
+<meta property="og:description" content="Small goals, forgiving streaks and friends. Case study and Android APK download.">
+<meta property="og:url" content="https://mubeenyousaf.site/quran-habit/">
+<meta property="og:image" content="https://mubeenyousaf.site/assets/quran-habit/home.jpg">
+<meta name="theme-color" content="#0f7a5c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f5ef,#0d1714);--card:light-dark(#ffffff,#13221d);--ink:light-dark(#17231f,#e8efe9);--mute:light-dark(#5b6762,#9fb0a8);
+--line:light-dark(#e6e2d6,#22352e);--em:#0f7a5c;--deep:#0b5a45;--gold:#d4a72c;--mint:light-dark(#dff0e8,#173a2f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:66ch}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);font-size:17px}
+
+/* hero */
+.hero{background:linear-gradient(160deg,#0f7a5c,#0a4d3b);color:#fff;padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:end}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.brand img{width:56px;height:56px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.brand b{font:600 20px Outfit,sans-serif}
+.hero h1{font-size:clamp(36px,5vw,54px);margin-bottom:18px}
+.hero p{color:#d6ebe2;font-size:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 clamp(36px,5vw,72px)}
+.tags span{border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:6px 14px;font-size:14px;color:#f1f7f4}
+.phones{display:flex;justify-content:center;gap:clamp(12px,2vw,24px);align-items:flex-end}
+.phone{background:#101614;border-radius:34px;padding:9px;box-shadow:0 24px 60px rgba(0,0,0,.35);width:min(260px,44%)}
+.phone img{border-radius:26px}
+.phones .phone:first-child{transform:translateY(40px)}
+.hero .phones{margin-bottom:-40px}
+
+/* figures */
+.figs{background:var(--card);border-bottom:1px solid var(--line)}
+.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.fig b{display:block;font:700 clamp(28px,3.4vw,40px) Outfit,sans-serif;color:var(--em)}
+.fig span{color:var(--mute);font-size:15px}
+
+/* problem / solution */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.ideas{display:grid;gap:14px;margin-top:8px}
+.idea{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
+.dot{width:40px;height:40px;border-radius:12px;background:var(--mint);display:grid;place-items:center}
+.dot svg{width:22px;height:22px;stroke:var(--em);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.idea p{color:var(--mute);margin:0}
+
+/* gallery */
+.gal{background:var(--mint)}
+.strip{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 18px}
+.shot{flex:0 0 min(240px,70vw);scroll-snap-align:start;margin:0}
+.shot .phone{width:100%}
+.shot figcaption{margin-top:14px}
+.shot figcaption b{display:block;font-weight:600}
+.shot figcaption span{color:var(--mute);font-size:14px}
+.nav{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--em);background:transparent;color:var(--em);font-size:20px;cursor:pointer}
+.nav button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* features */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.feat p{color:var(--mute);margin:0;font-size:15px}
+
+/* stack */
+.stackband{background:#0b3f31;color:#eaf4ef}
+.stackband .lead{color:#b5d1c5}
+.rows{display:grid;gap:0;margin-top:20px;border-top:1px solid rgba(255,255,255,.15)}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.row b{color:var(--gold);font-weight:600}
+
+/* highlights */
+.hl{display:grid;gap:22px;margin-top:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.hl div{border-left:3px solid var(--gold);padding-left:18px}
+.hl p{color:var(--mute);margin:0}
+
+.role{background:var(--card);border-top:1px solid var(--line)}
+.role .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center}
+.status{background:var(--mint);border-radius:18px;padding:22px 26px;min-width:240px}
+.status b{display:block;font:700 26px Outfit,sans-serif;color:var(--em)}
+.topbar{position:absolute;top:0;left:0;right:0;padding:16px max(5vw,16px);z-index:2}
+.topbar a{color:#fff;text-decoration:none;font-weight:500;font-size:15px;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:7px 14px;display:inline-block}
+.topbar a:hover{background:rgba(255,255,255,.12)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{position:relative;padding-top:clamp(70px,8vw,96px)}
+.btn{display:inline-block;background:var(--gold);color:#17231f;font:600 17px Outfit,Inter,sans-serif;text-decoration:none;border-radius:99px;padding:14px 26px}
+.btn:hover{filter:brightness(1.07)}
+.dl .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.dl{background:var(--card);border-top:1px solid var(--line)}
+.meta{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px}
+.meta li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:8px;color:var(--mute)}
+.meta b{color:var(--ink);font-weight:600}
+.steps{margin:0;padding-left:20px;color:var(--mute)}
+.steps li{margin-bottom:8px}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px}
+
+@media(max-width:860px){
+.hero .wrap,.two,.role .wrap,.dl .wrap{grid-template-columns:minmax(0,1fr)}
+.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hl{grid-template-columns:minmax(0,1fr)}
+.tags{margin-bottom:28px}
+}
+@media(max-width:560px){
+.grid{grid-template-columns:minmax(0,1fr)}
+.row{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media(prefers-reduced-motion:no-preference){.strip{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <nav class="topbar" aria-label="Site"><a href="/">&larr; Mubeen Yousaf, portfolio</a></nav>
+  <div class="wrap">
+    <div>
+      <div class="brand"><img src="/assets/quran-habit/logo.png" alt="Quran Habit logo"><b>Quran Habit</b></div>
+      <h1>Small steps of Quran, every single day</h1>
+      <p>A mobile app that turns Quran reading into a daily habit: tiny goals, visible progress, streaks that forgive a missed day, and reading together with friends.</p>
+      <p><a class="btn" href="#download">Download the APK</a></p>
+      <div class="tags"><span>Flutter</span><span>Supabase</span><span>Riverpod</span><span>Hive</span><span>Android</span></div>
+    </div>
+    <div class="phones">
+      <div class="phone"><img src="/assets/quran-habit/reader.jpg" alt="Reader screen showing Al-Fatihah verses with a hasanat counter"></div>
+      <div class="phone"><img src="/assets/quran-habit/home.jpg" alt="Home screen with daily goal progress ring, streak, freezes and hasanat"></div>
+    </div>
+  </div>
+</header>
+
+<section class="band figs">
+  <div class="wrap">
+    <div class="fig"><b>5 verses</b><span>Smallest daily goal, about 2 minutes</span></div>
+    <div class="fig"><b>6,236</b><span>Verses tracked across the whole Quran</span></div>
+    <div class="fig"><b>8</b><span>Achievement badges</span></div>
+    <div class="fig"><b>v1.0</b><span>Signed Android release</span></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>Most people don't stop reading the Quran by choice</h2>
+      <p class="lead">They start with big intentions and drift away after a few days. Most Quran apps are built for reading, not for keeping a habit: there is no small first step, no sense of progress, and nothing that brings you back tomorrow.</p>
+    </div>
+    <div>
+      <h2>Quran Habit makes the next day easy</h2>
+      <div class="ideas">
+        <div class="idea"><div class="dot"><svg viewBox="0 0 24 24"><path d="M12 20V10M12 10c0-4 3-6 7-6 0 4-3 6-7 6zM12 13c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg></div><div><h3>Start small</h3><p>Seed, Steady, Dedicated or a custom goal. After 7 days in a row, the app suggests raising it.</p></div></div>
+        <div class="idea"><div class="dot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 8 8"/></svg></div><div><h3>See progress instantly</h3><p>A progress ring and live hasanat counter update with every verse you read.</p></div></div>
+        <div class="idea"><div class="dot"><svg viewBox="0 0 24 24"><path d="M12 3v18M4 7.5l16 9M20 7.5l-16 9"/></svg></div><div><h3>Streaks that forgive</h3><p>A missed day is covered by a streak freeze. Start with 2, earn one every 7-day streak.</p></div></div>
+        <div class="idea"><div class="dot"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5.5"/></svg></div><div><h3>Read together</h3><p>Add friends with an invite code and see a weekly leaderboard, each at their own pace.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band gal" aria-labelledby="g">
+  <div class="wrap">
+    <h2 id="g">Inside the app</h2>
+    <p class="lead">Real screenshots from the release build on an Android phone.</p>
+    <div class="strip" id="strip"></div>
+    <div class="nav"><button id="prev" aria-label="Previous screenshot">&#8592;</button><button id="next" aria-label="Next screenshot">&#8594;</button></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Key features</h2>
+    <div class="grid" id="feats"></div>
+  </div>
+</section>
+
+<section class="band stackband">
+  <div class="wrap">
+    <h2>Tech stack</h2>
+    <p class="lead">Chosen for smooth animations, offline use and a secure backend on a free tier.</p>
+    <div class="rows" id="stack"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Technical highlights</h2>
+    <div class="hl" id="hl"></div>
+  </div>
+</section>
+
+<section class="band dl" id="download" aria-labelledby="dl-h">
+  <div class="wrap">
+    <div>
+      <h2 id="dl-h">Download the app</h2>
+      <p class="lead">Quran Habit is an Android app, installed from an APK file. iOS is planned.</p>
+      <ul class="meta">
+        <li><span>File</span><b>QuranHabit.apk</b></li>
+        <li><span>Version</span><b>1.0.0</b></li>
+        <li><span>Size</span><b>57.89 MB</b></li>
+        <li><span>Platform</span><b>Android</b></li>
+      </ul>
+      <a class="btn" href="https://www.mediafire.com/file/m6763nxl3jjc571/QuranHabit.apk/file" target="_blank" rel="noopener">Download APK (57.89 MB)</a>
+      <p class="note">The file is hosted on MediaFire, which opens in a new tab. Its download button is on that page.</p>
+    </div>
+    <div>
+      <h3>How to install</h3>
+      <ol class="steps">
+        <li>Download the APK on your Android phone.</li>
+        <li>Open the file. If Android asks, allow installs from this source (your browser or files app).</li>
+        <li>Tap Install, then open Quran Habit.</li>
+        <li>You can start reading straight away. An account is optional.</li>
+      </ol>
+      <p class="note">This is a direct APK release, not a Play Store listing, so Android shows a standard warning for apps installed outside the store.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band role">
+  <div class="wrap">
+    <div>
+      <h2>My role</h2>
+      <p class="lead">Designed and built the app end to end: product concept, UX and visual design, Flutter front end, Supabase database and security rules, transactional email setup, app icon and the Android release.</p>
+    </div>
+    <div class="status"><b>Live on Android</b>Version 1.0.0, installable as an APK. iOS planned.</div>
+  </div>
+</section>
+
+<footer>Quran Habit · Built with Flutter and Supabase · <a href="/" style="color:inherit">Back to portfolio</a></footer>
+
+<script>
+{
+const shots=[
+ ['onboarding','Onboarding','Pick a goal that feels easy, no account needed'],
+ ['home','Today','Daily goal ring, streak, freezes and Continue Reading'],
+ ['reader','Reader','Arabic text, audio, bookmarks and live hasanat'],
+ ['stats','Stats','Weekly chart, Quran journey and badges'],
+ ['settings','Settings','Goals, daily reminder, translation and account']];
+const strip=document.getElementById('strip');
+strip.innerHTML=shots.map(([f,t,d])=>`<figure class="shot"><div class="phone"><img src="/assets/quran-habit/${f}.jpg" alt="${t} screen" loading="lazy"></div><figcaption><b>${t}</b><span>${d}</span></figcaption></figure>`).join('');
+const go=dir=>{const w=strip.querySelector('.shot').offsetWidth+20;strip.scrollBy({left:dir*w})};
+document.getElementById('prev').onclick=()=>go(-1);
+document.getElementById('next').onclick=()=>go(1);
+strip.tabIndex=0;
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+
+const feats=[
+ ['Distraction-free reader','Uthmani Arabic, optional English or Urdu translation, adjustable font size and bookmarks.'],
+ ['Audio recitation','Verse-by-verse recitation, downloadable per surah for offline listening.'],
+ ['Continue Reading','Reopens the surah exactly where you stopped.'],
+ ['Guest first','Fully usable without an account. Signing up uploads all local progress.'],
+ ['Accounts','Email sign-up with confirmation, login and password reset that open straight into the app.'],
+ ['Stats and badges','Week and month charts, a journey through all 6,236 verses and 8 badges.'],
+ ['Daily reminders','A local notification at the time you choose.'],
+ ['Works offline','Chapters and audio are cached after first load, with a storage manager.'],
+ ['Friends and leaderboard','Invite codes, editable display names and a weekly ranking.']];
+document.getElementById('feats').innerHTML=feats.map(([t,d])=>`<div class="feat"><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const stack=[
+ ['App','Flutter (Dart), Material 3, custom emerald and gold theme'],
+ ['State and navigation','Riverpod, go_router'],
+ ['Local storage','Hive, for offline-first progress and cached chapters'],
+ ['Backend','Supabase: Auth, Postgres, Row Level Security, SQL functions'],
+ ['Content','Quran.com API v4 for text, translations and recitation, via Dio'],
+ ['Audio','just_audio with an on-device cache'],
+ ['Email','Resend, custom-domain email for sign-up and password reset'],
+ ['Other','flutter_local_notifications, share_plus, connectivity_plus']];
+document.getElementById('stack').innerHTML=stack.map(([a,b])=>`<div class="row"><b>${a}</b><span>${b}</span></div>`).join('');
+
+const hl=[
+ ['Offline-first sync','Progress is written to the device first and synced to Supabase when an account exists, so reading never depends on a connection.'],
+ ['Secure by default','Row Level Security on every table: users can only read and change their own data. Friends and the leaderboard go through Postgres functions instead of exposing other users’ rows.'],
+ ['Habit engine','Streaks, freezes, badges and hasanat (10 per Arabic letter, diacritics excluded) are plain Dart logic, easy to test.'],
+ ['Deep-link auth','Email confirmation and password-reset links open directly in the app through a custom URL scheme.']];
+document.getElementById('hl').innerHTML=hl.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
+}
+</script>
+</body>
+</html>

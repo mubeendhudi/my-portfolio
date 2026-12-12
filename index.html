@@ -227,7 +227,7 @@ body.is-case .nav-case.dim{opacity:.45}
   .m-fx{left:0;top:0;width:100%;height:100%;pointer-events:none}
   .m-fx > *{position:absolute}
 
-  .tag{font-size:11.5px;height:30px;padding:0 11px}
+  .tag{font-size:clamp(9.5px,3.1vw,11.5px);height:30px;padding:0 clamp(6px,2.4vw,11px)}   /* four tags must fit a 320px phone */
   .t2{top:12px}
   .t3{top:12px}
   .t4{right:12px;top:12px}
@@ -1322,7 +1322,7 @@ renderPanels();
 
 /* nav: keep an even gap between tags whatever their text width (uppercase, fonts loading) */
 function placeNav() {
-  const gap = Math.max(10, 18 * Math.min(innerWidth / 1440, innerHeight / 900));
+  const gap = innerWidth <= 820 ? 6 : Math.max(10, 18 * Math.min(innerWidth / 1440, innerHeight / 900));
   const t2 = $('t2'), t3 = $('t3'), t4 = $('t4'), t5 = $('t5');
   t2.style.left = (t5.offsetLeft + t5.offsetWidth + gap) + 'px';
   t3.style.right = (innerWidth - t4.offsetLeft + gap) + 'px';

@@ -144,8 +144,7 @@ body.is-case .lid-front{pointer-events:auto;cursor:pointer}
 .tag:hover{transform:translateY(calc(-2 * var(--n))) rotate(-1.5deg);
   box-shadow:0 calc(5 * var(--n)) 0 rgba(0,0,0,.22),0 calc(10 * var(--n)) calc(18 * var(--n)) rgba(0,0,0,.2)}
 .tag:active{transform:translateY(var(--n));box-shadow:0 var(--n) 0 rgba(0,0,0,.18)}
-.t1{left:calc(30 * var(--n) + max(96px,calc(105 * var(--n))));top:calc(7 * var(--n))}
-body:not(.scrolled):not(.is-case) .t1{opacity:0;visibility:hidden}
+.t2{left:calc(30 * var(--n) + max(96px,calc(105 * var(--n))));top:calc(7 * var(--n))}
 .t3{right:calc(244 * var(--n));top:calc(7 * var(--n))}
 .t4{right:calc(32 * var(--n));top:calc(7 * var(--n))}
 
@@ -226,7 +225,7 @@ body.is-case .nav-case.dim{opacity:.45}
   .m-fx > *{position:absolute}
 
   .tag{font-size:11.5px;height:30px;padding:0 11px}
-  .t1{display:none}   /* phones: 'back to start' and swiping cover going home */
+  .t2{top:12px}
   .t3{top:12px}
   .t4{right:12px;top:12px}
   .logo,body.is-case .logo{display:none}
@@ -637,7 +636,7 @@ body.panel-open .hint{visibility:hidden}
 </div>
 
 <div class="ui" id="ui">
-  <button class="tag t1 pre" id="t1">home</button>
+  <button class="tag t2 pre" id="t2">projects</button>
   <a class="tag t3 pre" id="t3" href="https://mubeenyousaf.site/#contact">contacts</a>
   <a class="tag t4 pre" id="t4" href="mailto:mubeenyousaf577@gmail.com?subject=Project%20enquiry">hire me</a>
   <button class="tag t5 pre" id="t5">about</button>
@@ -701,10 +700,11 @@ body.panel-open .hint{visibility:hidden}
     <section class="p-sec"><h3>// experience and education</h3><ul class="tl"><li><span class="when">2026</span><div><b>Frontend Developer Intern</b>
     <span class="where">Fixelcloud</span><p>Built responsive interfaces with HTML, CSS, JavaScript and Liquid, turned Figma designs into production code, and customized Shopify theme sections for speed and compatibility.</p></div></li><li><span class="when">2022 – 2026</span><div><b>BS in Information Technology</b>
     <span class="where">The Islamia University of Bahawalpur</span></div></li></ul></section>
+    
     <section class="p-sec"><h3>// flagship: store audit checker</h3><p>A free audit tool that tells Shopify store owners what is slowing their store down and how to fix it.</p><p>Enter a Shopify store URL and the tool tests the whole store, not just the homepage: products, collections, content pages, a blog post and the cart. In a few minutes it returns a score out of 100, section scores and a prioritised list of fixes.</p>
       <ul style="margin:8px 0 0 16px"><li>Whole-store audit: reads the sitemap and samples about a dozen pages across every theme template</li><li>Speed and Core Web Vitals from Google PageSpeed Insights (Lighthouse 13)</li><li>Checks for render-blocking scripts and app bloat, images, SEO, mobile and accessibility</li><li>Weighted scoring across six sections, with a clear pass, warn or fail for every check</li><li>Safe server-side fetching: blocks private networks and DNS rebinding, with rate limits and caching</li><li>Keyboard and screen-reader friendly, with automated unit tests for the checks, scoring and URL safety</li></ul>
       <div style="margin-top:10px"><div class="chips "><span class="chip">React 19</span><span class="chip">Vite</span><span class="chip">Node.js</span><span class="chip">Express 5</span><span class="chip">Cheerio</span><span class="chip">PageSpeed Insights API</span><span class="chip">Vercel</span></div></div>
-      <a class="p-out" href="https://store-audit-checker.vercel.app/" target="_blank" rel="noopener">Try Store Audit Checker ↗</a></section>
+      <a class="p-out" href="https://store-audit-checker.vercel.app/" target="_blank" rel="noopener">Try Store Audit Checker ↗</a> <a class="p-out" href="/store-audit-checker/">Read the case study →</a></section>
     <section class="p-sec"><h3>// live projects</h3><ul class="tl"><li><span class="when">Android app</span><div><b>Quran Habit</b>
     <p>Mobile app that turns Quran reading into a daily habit: tiny daily goals, a live progress ring, streaks that forgive a missed day with freezes, and a weekly leaderboard with friends. Offline-first with Hive, Supabase Auth and Postgres with Row Level Security, and an installable Android APK. Case study and download on its own page.</p><div class="chips "><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Riverpod</span><span class="chip">Hive</span><span class="chip">Supabase</span><span class="chip">Android</span></div><a class="p-out" href="/quran-habit/" target="_blank" rel="noopener">Open Quran Habit ↗</a></div></li><li><span class="when">Concept</span><div><b>Kiln &amp; Crema</b>
     <p>Concept landing page for a fictional specialty coffee roaster, built as a design and front-end showcase (not a real business). Warm editorial style with an original SVG latte-art illustration, animated React Bits components, and an accessible Light / Medium / Dark roast selector with arrow-key, Home and End support. Responsive from 360px up and respects prefers-reduced-motion.</p><div class="chips "><span class="chip">React</span><span class="chip">Vite</span><span class="chip">CSS</span><span class="chip">React Bits</span><span class="chip">GSAP</span><span class="chip">Motion</span></div><a class="p-out" href="https://kiln-and-crema.mubeenyousaf577.workers.dev" target="_blank" rel="noopener">Open Kiln &amp; Crema ↗</a> <a class="p-out" href="https://github.com/mubeendhudi/kiln-and-crema" target="_blank" rel="noopener">Source code ↗</a></div></li><li><span class="when">Shopify</span><div><b>OFFSTAGE</b>
@@ -720,6 +720,33 @@ body.panel-open .hint{visibility:hidden}
       <a class="p-btn" href="/assets/Mubeen%20Yousaf%20Dev.pdf" download>Download CV ↓</a>
       <button class="p-btn ghost" type="button" data-open="pContact">Contact me →</button>
     </section><!--/#aboutBody--></div>
+</aside>
+<aside class="panel" id="pProjects" role="dialog" aria-modal="true" aria-labelledby="pProjectsT" aria-hidden="true">
+  <header class="p-head">
+    <span class="hole"></span><span class="hole"></span>
+    <h2 id="pProjectsT">PROJECTS</h2>
+    <div class="sub">apps, stores and sites i have built</div>
+    <button class="p-close" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </header>
+  <div class="p-body" id="projectsBody"><!--#projectsBody-->
+    <section class="p-sec"><h3>// flagship: store audit checker</h3><p>A free audit tool that tells Shopify store owners what is slowing their store down and how to fix it.</p><p>Enter a Shopify store URL and the tool tests the whole store, not just the homepage: products, collections, content pages, a blog post and the cart. In a few minutes it returns a score out of 100, section scores and a prioritised list of fixes.</p>
+      <ul style="margin:8px 0 0 16px"><li>Whole-store audit: reads the sitemap and samples about a dozen pages across every theme template</li><li>Speed and Core Web Vitals from Google PageSpeed Insights (Lighthouse 13)</li><li>Checks for render-blocking scripts and app bloat, images, SEO, mobile and accessibility</li><li>Weighted scoring across six sections, with a clear pass, warn or fail for every check</li><li>Safe server-side fetching: blocks private networks and DNS rebinding, with rate limits and caching</li><li>Keyboard and screen-reader friendly, with automated unit tests for the checks, scoring and URL safety</li></ul>
+      <div style="margin-top:10px"><div class="chips "><span class="chip">React 19</span><span class="chip">Vite</span><span class="chip">Node.js</span><span class="chip">Express 5</span><span class="chip">Cheerio</span><span class="chip">PageSpeed Insights API</span><span class="chip">Vercel</span></div></div>
+      <a class="p-out" href="https://store-audit-checker.vercel.app/" target="_blank" rel="noopener">Try Store Audit Checker ↗</a> <a class="p-out" href="/store-audit-checker/">Read the case study →</a></section>
+    <section class="p-sec"><h3>// live projects</h3><ul class="tl"><li><span class="when">Android app</span><div><b>Quran Habit</b>
+    <p>Mobile app that turns Quran reading into a daily habit: tiny daily goals, a live progress ring, streaks that forgive a missed day with freezes, and a weekly leaderboard with friends. Offline-first with Hive, Supabase Auth and Postgres with Row Level Security, and an installable Android APK. Case study and download on its own page.</p><div class="chips "><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Riverpod</span><span class="chip">Hive</span><span class="chip">Supabase</span><span class="chip">Android</span></div><a class="p-out" href="/quran-habit/" target="_blank" rel="noopener">Open Quran Habit ↗</a></div></li><li><span class="when">Concept</span><div><b>Kiln &amp; Crema</b>
+    <p>Concept landing page for a fictional specialty coffee roaster, built as a design and front-end showcase (not a real business). Warm editorial style with an original SVG latte-art illustration, animated React Bits components, and an accessible Light / Medium / Dark roast selector with arrow-key, Home and End support. Responsive from 360px up and respects prefers-reduced-motion.</p><div class="chips "><span class="chip">React</span><span class="chip">Vite</span><span class="chip">CSS</span><span class="chip">React Bits</span><span class="chip">GSAP</span><span class="chip">Motion</span></div><a class="p-out" href="https://kiln-and-crema.mubeenyousaf577.workers.dev" target="_blank" rel="noopener">Open Kiln &amp; Crema ↗</a> <a class="p-out" href="https://github.com/mubeendhudi/kiln-and-crema" target="_blank" rel="noopener">Source code ↗</a></div></li><li><span class="when">Shopify</span><div><b>OFFSTAGE</b>
+    <p>Custom Shopify OS 2.0 fashion theme built from scratch. &quot;Try the Look&quot; is a shoppable runway: six models rotate on a 3D ring and every piece they wear can be added to the bag from the sidebar. A Luma Optics eyewear capsule reuses the same section in a face-focused portrait mode.</p><div class="chips "><span class="chip">Shopify Liquid</span><span class="chip">OS 2.0</span><span class="chip">CSS</span><span class="chip">JavaScript (Web Components)</span><span class="chip">Ajax Cart API</span><span class="chip">Python</span></div><a class="p-out" href="https://offstage-fzix7vvc.myshopify.com/" target="_blank" rel="noopener">Open OFFSTAGE ↗</a> <span class="where">(password 0000)</span></div></li><li><span class="when">Frontend</span><div><b>Agency Website</b>
+    <p>Responsive agency website built with HTML, CSS and JavaScript.</p><div class="chips "><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div><a class="p-out" href="https://agency-website.mubeenyousaf577.workers.dev/" target="_blank" rel="noopener">Open Agency Website ↗</a></div></li><li><span class="when">Shopify</span><div><b>She In Style</b>
+    <p>Shopify storefront with custom theme sections.</p><div class="chips "><span class="chip">Shopify</span><span class="chip">Liquid</span><span class="chip">CSS</span></div><a class="p-out" href="https://store-872lahl8.myshopify.com/" target="_blank" rel="noopener">Open She In Style ↗</a> <span class="where">(password 0000)</span></div></li><li><span class="when">Shopify</span><div><b>Spine &amp; Static</b>
+    <p>Custom Shopify OS 2.0 theme for a fictional VHS film label. The hero is an endless 3D tape shelf in CSS 3D with spring physics (drag, wheel, keyboard, decade filters); the active tape turns to show its cover and can be added to the cart without leaving the page. Every section is editable in the theme editor and passes Theme Check with 0 offenses.</p><div class="chips "><span class="chip">Shopify Liquid</span><span class="chip">OS 2.0</span><span class="chip">CSS 3D</span><span class="chip">JavaScript</span><span class="chip">SVG filters</span><span class="chip">Shopify CLI</span></div><a class="p-out" href="https://spine-and-static.myshopify.com/" target="_blank" rel="noopener">Open Spine &amp; Static ↗</a> <span class="where">(password 0000)</span></div></li><li><span class="when">Frontend</span><div><b>Naho Trading</b>
+    <p>Responsive business website for a trading company.</p><div class="chips "><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div><a class="p-out" href="https://mubeendhudi.github.io/naho-trading/" target="_blank" rel="noopener">Open Naho Trading ↗</a></div></li></ul></section>
+    <section class="p-sec"><h3>// more work</h3><ul class="tl"><li><span class="when">2026</span><div><b>Custom Shopify store development</b>
+    <p>Custom theme sections and interactive components for e-commerce storefronts.</p><ul><li>Wrote Liquid sections with schema settings so store owners can edit content in the theme editor.</li><li>Built CSS keyframe animations, a sticky hero scroll feature and dynamic product sections.</li></ul><div class="chips "><span class="chip">Liquid</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div></div></li><li><span class="when">2025 – May 2026</span><div><b>AI Flower Health Advisor</b>
+    <p>Final year project. A web app that detects plant diseases from photos and suggests preventive measures.</p><ul><li>Led the frontend and designed the workflows for image upload, detection results and advice screens.</li><li>Ran manual testing and bug tracking to keep navigation smooth and layouts responsive.</li></ul><div class="chips "><span class="chip">Frontend</span><span class="chip">UI workflows</span><span class="chip">Testing</span></div></div></li></ul></section>
+    <section class="p-sec p-btns">
+      <button class="p-btn ghost" type="button" data-open="pContact">Contact me →</button>
+    </section><!--/#projectsBody--></div>
 </aside>
 <aside class="panel" id="pContact" role="dialog" aria-modal="true" aria-labelledby="pContactT" aria-hidden="true">
   <header class="p-head">
@@ -832,7 +859,7 @@ const stage = $('stage'), frame = $('frame'), person = $('person'), persp = $('p
   ticket = $('ticket'), desc = $('desc'), hint = $('hint'), mBadge = $('mBadge'),
   fxBack = $('fxBack'), fxFront = $('fxFront'), mFx = $('mFx'), lidFront = $('lidFront');
 const descKids = [...desc.children];
-const tags = ['t5', 't3', 't4'].map($);   // 'home' (t1) stays hidden on the hero
+const tags = ['t5', 't2', 't3', 't4'].map($);
 
 $('badgeImg').src = BADGE;
 badge.querySelector('.ph').style.backgroundImage = 'url("/assets/profile-400.jpg")';
@@ -1201,7 +1228,6 @@ addEventListener('keydown', e => {
 });
 
 const home = () => { closePanel(); if (mode === 'case') exitCase(0); else goTo(0); };
-$('t1').addEventListener('click', home);
 $('logo').addEventListener('click', home);
 $('prev').addEventListener('click', () => prev(true));
 $('next').addEventListener('click', next);
@@ -1217,7 +1243,7 @@ function renderPanels() {
 }
 
 let panel = null, lastFocus = null;
-const PANEL_HASH = { pAbout: '#about', pContact: '#contact' };
+const PANEL_HASH = { pAbout: '#about', pProjects: '#projects', pContact: '#contact' };
 function openPanel(el, fromHistory) {
   if (panel === el) return;
   if (panel) { hidePanel(true); history.replaceState({ panel: el.id, root: history.state && history.state.root }, '', PANEL_HASH[el.id]); }
@@ -1248,6 +1274,7 @@ function setHash(h) {
 addEventListener('popstate', () => {
   const h = location.hash;
   if (h === '#about') openPanel(pAbout, true);
+  else if (h === '#projects') openPanel(pProjects, true);
   else if (h === '#contact') openPanel(pContact, true);
   else {
     if (panel) hidePanel();
@@ -1265,13 +1292,14 @@ function trapTab(e) {
   if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
   else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
 }
-const pAbout = $('pAbout'), pContact = $('pContact');
+const pAbout = $('pAbout'), pProjects = $('pProjects'), pContact = $('pContact');
 document.addEventListener('click', e => {
   const o = e.target.closest('[data-open]');
   if (o) { openPanel($(o.dataset.open)); return; }
   if (e.target.closest('[data-close]') || e.target === $('scrim')) closePanel();
 });
 $('t5').addEventListener('click', () => openPanel(pAbout));
+$('t2').addEventListener('click', () => openPanel(pProjects));
 ['t3', 't4'].forEach(id => $(id).addEventListener('click', e => { e.preventDefault(); openPanel(pContact); }));
 
 /* contact form: sends to my inbox through Web3Forms (key in js/data.js) */
@@ -1313,8 +1341,8 @@ renderPanels();
 /* nav: keep an even gap between tags whatever their text width (uppercase, fonts loading) */
 function placeNav() {
   const gap = Math.max(10, 18 * Math.min(innerWidth / 1440, innerHeight / 900));
-  const t1 = $('t1'), t3 = $('t3'), t4 = $('t4'), t5 = $('t5');
-  if (getComputedStyle(t1).display !== 'none') t1.style.left = (t5.offsetLeft + t5.offsetWidth + gap) + 'px';
+  const t2 = $('t2'), t3 = $('t3'), t4 = $('t4'), t5 = $('t5');
+  t2.style.left = (t5.offsetLeft + t5.offsetWidth + gap) + 'px';
   t3.style.right = (innerWidth - t4.offsetLeft + gap) + 'px';
 }
 function layout() { placeNav(); computePoses(); fitHero(); fitTitle(); dirty = true; wake(); }
@@ -1336,9 +1364,10 @@ if (DBG !== null) { tp = cp = clamp(+DBG); lastInput = Infinity; }
       media[0].classList.remove('on'); idx = i; ensure(i); media[i].classList.add('on');
       tp = cp = 1;
     }
-  } else if (h === '#about' || h === '#contact') {
-    history.replaceState({ panel: h === '#about' ? 'pAbout' : 'pContact', root: true }, '', h);
-    setTimeout(() => openPanel(h === '#about' ? pAbout : pContact, true), 400);
+  } else if (h === '#about' || h === '#projects' || h === '#contact') {
+    const target = { '#about': pAbout, '#projects': pProjects, '#contact': pContact }[h];
+    history.replaceState({ panel: target.id, root: true }, '', h);
+    setTimeout(() => openPanel(target, true), 400);
   }
 })();
 

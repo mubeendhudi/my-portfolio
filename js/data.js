@@ -38,6 +38,7 @@ const PORTFOLIO = {
     summary:
       "Enter a Shopify store URL and the tool tests the whole store, not just the homepage: products, collections, content pages, a blog post and the cart. In a few minutes it returns a score out of 100, section scores and a prioritised list of fixes.",
     url: "https://store-audit-checker.vercel.app/",
+    caseStudy: "/store-audit-checker/",
     preview: "assets/previews/store-audit-checker-v2.webp",
     why: [
       "Slow pages, heavy apps and missing SEO tags cost sales, but PageSpeed and Lighthouse reports are written for developers. This turns them into plain-language fixes a store owner can act on.",

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store Audit Checker: free Shopify store audit tool | Mubeen Yousaf</title>
+<meta name="description" content="Case study of Store Audit Checker, a free tool built solo with React, Node.js and the PageSpeed Insights API that audits a whole Shopify store and returns a score and prioritised fixes.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mubeenyousaf.site/store-audit-checker/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Store Audit Checker: a free Shopify store audit tool">
+<meta property="og:description" content="Tests the whole store, not just the homepage, and returns a score out of 100 with ranked fixes. Case study.">
+<meta property="og:url" content="https://mubeenyousaf.site/store-audit-checker/">
+<meta property="og:image" content="https://mubeenyousaf.site/assets/previews/store-audit-checker-v2.webp">
+<meta name="theme-color" content="#0f7566">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f8f7f2,#0e1715);--card:light-dark(#ffffff,#15231f);--ink:light-dark(#16221f,#e8efeb);--mute:light-dark(#566561,#9db0a9);
+--line:light-dark(#e4e1d5,#233630);--teal:#0f7566;--deep:#0a4f45;--amber:#e0a526;--mint:light-dark(#dcefe9,#163a33)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:66ch}
+img{max-width:100%;display:block}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);font-size:17px}
+.topbar{position:absolute;top:0;left:0;right:0;padding:16px max(5vw,16px);z-index:2}
+.topbar a{color:#fff;text-decoration:none;font-weight:500;font-size:15px;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:7px 14px;display:inline-block}
+.topbar a:hover{background:rgba(255,255,255,.12)}
+.hero{position:relative;background:linear-gradient(160deg,#0f7566,#0a4a42);color:#fff;padding-top:clamp(76px,8vw,100px);padding-bottom:clamp(40px,5vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.badge{display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:5px 14px;font-size:14px;margin-bottom:20px}
+.hero h1{font-size:clamp(36px,5vw,54px);margin-bottom:18px}
+.hero p{color:#d3ebe5;font-size:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
+.tags span{border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:6px 14px;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;background:var(--amber);color:#16221f;font:600 17px Outfit,Inter,sans-serif;text-decoration:none;border-radius:99px;padding:13px 24px}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+.btn:hover{filter:brightness(1.07)}
+.frame{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.frame .bar{display:flex;gap:6px;padding:10px 12px;background:#eceae2}
+.frame .bar i{width:10px;height:10px;border-radius:50%;background:#c9c5b8}
+.figs{background:var(--card);border-bottom:1px solid var(--line)}
+.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.fig b{display:block;font:700 clamp(28px,3.4vw,40px) Outfit,sans-serif;color:var(--teal)}
+.fig span{color:var(--mute);font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.ideas{display:grid;gap:16px;margin-top:8px}
+.idea{border-left:3px solid var(--amber);padding-left:16px}
+.idea p{color:var(--mute);margin:0}
+.gal{background:var(--mint)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px}
+.shots .wide{grid-column:1/-1;max-width:860px;margin-inline:auto}
+.gal figure{margin:0}
+.gal figcaption{margin-top:14px;color:var(--mute)}
+.gal figcaption b{color:var(--ink);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.feat p{color:var(--mute);margin:0;font-size:15px}
+.stackband{background:#0a3f38;color:#eaf4f1}
+.stackband .lead{color:#b4d3cc}
+.rows{margin-top:20px;border-top:1px solid rgba(255,255,255,.15)}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.row b{color:var(--amber);font-weight:600}
+.hl{display:grid;gap:22px;margin-top:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.hl div{border-left:3px solid var(--amber);padding-left:18px}
+.hl p{color:var(--mute);margin:0}
+.role{background:var(--card);border-top:1px solid var(--line)}
+.role .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center}
+.status{background:var(--mint);border-radius:18px;padding:22px 26px;min-width:240px}
+.status b{display:block;font:700 26px Outfit,sans-serif;color:var(--teal);margin-bottom:10px}
+.status .btn{background:var(--teal);color:#fff;font-size:16px}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px}
+footer a{color:inherit}
+@media(max-width:860px){
+.hero .wrap,.two,.role .wrap{grid-template-columns:minmax(0,1fr)}
+.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid,.shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shots{grid-template-columns:minmax(0,1fr)}
+.hl{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+.grid{grid-template-columns:minmax(0,1fr)}
+.row{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <nav class="topbar" aria-label="Site"><a href="/">&larr; Mubeen Yousaf, portfolio</a></nav>
+  <div class="wrap">
+    <div>
+      <span class="badge">Original idea, designed and built solo · 2026</span>
+      <h1>Store Audit Checker</h1>
+      <p>A free audit tool that tells Shopify store owners what is slowing their store down and how to fix it, in plain language.</p>
+      <div class="tags"><span>React 19</span><span>Vite</span><span>Node.js</span><span>Express 5</span><span>PageSpeed Insights API</span><span>Vercel</span></div>
+      <div class="btns">
+        <a class="btn" href="https://store-audit-checker.vercel.app/" target="_blank" rel="noopener">Try the live tool</a>
+        <a class="btn ghost" href="#features">See how it works</a>
+      </div>
+    </div>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i></div>
+      <img src="/assets/previews/store-audit-checker-v2.webp" alt="Store Audit Checker home page with the store URL field and Run audit button" width="1280" height="680"></div>
+  </div>
+</header>
+
+<section class="band figs">
+  <div class="wrap">
+    <div class="fig"><b>/ 100</b><span>One overall score for the store</span></div>
+    <div class="fig"><b>6</b><span>Weighted sections: speed, scripts, images, SEO, mobile, accessibility</span></div>
+    <div class="fig"><b>~12</b><span>Pages sampled across every theme template</span></div>
+    <div class="fig"><b>1–5 min</b><span>For a full audit, depending on store weight</span></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>Speed reports are written for developers</h2>
+      <p class="lead">Slow pages, heavy apps and missing SEO tags cost sales, but PageSpeed and Lighthouse reports are full of jargon. Most store owners can't tell which finding matters, and a homepage-only test misses the product, collection and cart pages where shoppers actually buy.</p>
+    </div>
+    <div>
+      <h2>A report a store owner can act on</h2>
+      <div class="ideas">
+        <div class="idea"><h3>Whole-store, not homepage-only</h3><p>Reads the sitemap and tests products, collections, content pages, a blog post and the cart.</p></div>
+        <div class="idea"><h3>Fixes ranked by impact</h3><p>Each is High, Medium or Low, explains why it matters, shows the evidence and lists the pages it was found on.</p></div>
+        <div class="idea"><h3>Ready to hand over</h3><p>The report exports to a clean A4 PDF to send to a developer or agency.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band gal" aria-labelledby="g">
+  <div class="wrap">
+    <h2 id="g">Screens</h2>
+    <p class="lead">Screenshots of the live tool.</p>
+    <div class="shots">
+      <figure>
+        <div class="frame"><div class="bar"><i></i><i></i><i></i></div>
+          <img src="/assets/store-audit-checker/start.webp" alt="Store Audit Checker start screen: headline, a store address field and Run audit button" width="1346" height="640" loading="lazy"></div>
+        <figcaption><b>Start.</b> Enter a store address and run the audit. It tests the homepage plus sample product, collection, content and cart pages on a simulated mobile phone.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><div class="bar"><i></i><i></i><i></i></div>
+          <img src="/assets/store-audit-checker/progress.webp" alt="Audit in progress: Testing page 1 of 11 with a progress bar and a queue of product and collection pages" width="1346" height="640" loading="lazy"></div>
+        <figcaption><b>Live progress.</b> Shows the page being tested, the checks run on each page and the queue of products and collections still to go.</figcaption>
+      </figure>
+      <figure class="wide">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i></div>
+          <img src="/assets/store-audit-checker/scores.webp" alt="Section scores: Speed 68, Scripts and apps 67, Images 63, SEO 73, Accessibility 54 and Mobile 88, each out of 100 with its weight in the score" width="1050" height="482" loading="lazy"></div>
+        <figcaption><b>Section scores.</b> Six weighted sections roll up into the overall score: speed counts for 30%, scripts and apps, images, SEO and accessibility for 15% each, and mobile for 10%. Each shows how many issues to fix.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="wrap">
+    <h2>Key features</h2>
+    <div class="grid">
+      <div class="feat"><h3>Whole-store audit</h3><p>Reads the sitemap and samples about a dozen pages across every theme template.</p></div>
+      <div class="feat"><h3>Speed and Core Web Vitals</h3><p>Data from Google PageSpeed Insights (Lighthouse 13), on a simulated mobile phone.</p></div>
+      <div class="feat"><h3>Scripts and app bloat</h3><p>Flags render-blocking scripts and the weight added by installed apps.</p></div>
+      <div class="feat"><h3>Images, SEO, mobile, accessibility</h3><p>Checks each area and gives a clear pass, warn or fail for every check.</p></div>
+      <div class="feat"><h3>Weighted scoring</h3><p>Six section scores roll up into one score out of 100.</p></div>
+      <div class="feat"><h3>PDF export</h3><p>A clean A4 report, ready to send to a developer or agency.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band stackband">
+  <div class="wrap">
+    <h2>Tech stack</h2>
+    <p class="lead">A React front end talking to a small Node API that fetches and analyses stores.</p>
+    <div class="rows">
+      <div class="row"><b>Front end</b><span>React 19, Vite</span></div>
+      <div class="row"><b>Back end</b><span>Node.js, Express 5, Cheerio for HTML analysis</span></div>
+      <div class="row"><b>Speed data</b><span>Google PageSpeed Insights API (Lighthouse 13)</span></div>
+      <div class="row"><b>Hosting</b><span>Vercel</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Technical highlights</h2>
+    <div class="hl">
+      <div><h3>Safe server-side fetching</h3><p>The server fetches stores on the user's behalf, so it blocks private networks and DNS rebinding, and applies rate limits and caching.</p></div>
+      <div><h3>Whole-store sampling</h3><p>Shopify builds each page type from one template, so the audit tests a sample of every type and shows which pages a problem appears on.</p></div>
+      <div><h3>Plain-language results</h3><p>Raw Lighthouse findings are turned into ranked, explained fixes instead of a wall of metrics.</p></div>
+      <div><h3>Accessible and tested</h3><p>Keyboard and screen-reader friendly, with automated unit tests for the checks, scoring and URL safety.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band role">
+  <div class="wrap">
+    <div>
+      <h2>My role</h2>
+      <p class="lead">Came up with the idea and built it alone: product design, UI, the React front end, the Node API, the checks and scoring, the PDF report and deployment.</p>
+    </div>
+    <div class="status"><b>Live and free</b><a class="btn" href="https://store-audit-checker.vercel.app/" target="_blank" rel="noopener">Run an audit</a></div>
+  </div>
+</section>
+
+<footer>Store Audit Checker · <a href="/">Back to portfolio</a></footer>
+</body>
+</html>

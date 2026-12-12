@@ -28,33 +28,50 @@ const PORTFOLIO = {
     { group: "Learning next", items: ["Node.js and Express", "PostgreSQL and MongoDB", "Shopify app development (Remix, GraphQL)", "AWS and Docker", "AI workflows and automation"] }
   ],
 
-  /* Flagship project: shown in its own large section right below the hero.
-     preview: a 1280x680 WebP screenshot in assets/previews/. */
-  featured: {
-    title: "Store Audit Checker",
-    badge: "Original idea, designed and built solo",
-    year: "2026",
-    tagline: "A free audit tool that tells Shopify store owners what is slowing their store down and how to fix it.",
-    summary:
-      "Enter a Shopify store URL and the tool tests the whole store, not just the homepage: products, collections, content pages, a blog post and the cart. In a few minutes it returns a score out of 100, section scores and a prioritised list of fixes.",
-    url: "https://store-audit-checker.vercel.app/",
-    caseStudy: "/store-audit-checker/",
-    preview: "assets/previews/store-audit-checker-v2.webp",
-    why: [
-      "Slow pages, heavy apps and missing SEO tags cost sales, but PageSpeed and Lighthouse reports are written for developers. This turns them into plain-language fixes a store owner can act on.",
-      "Each fix is ranked High, Medium or Low impact, explains why it matters, shows the evidence and lists the pages it was found on.",
-      "The report exports to a clean A4 PDF, ready to send to a developer or agency."
-    ],
-    features: [
-      "Whole-store audit: reads the sitemap and samples about a dozen pages across every theme template",
-      "Speed and Core Web Vitals from Google PageSpeed Insights (Lighthouse 13)",
-      "Checks for render-blocking scripts and app bloat, images, SEO, mobile and accessibility",
-      "Weighted scoring across six sections, with a clear pass, warn or fail for every check",
-      "Safe server-side fetching: blocks private networks and DNS rebinding, with rate limits and caching",
-      "Keyboard and screen-reader friendly, with automated unit tests for the checks, scoring and URL safety"
-    ],
-    stack: ["React 19", "Vite", "Node.js", "Express 5", "Cheerio", "PageSpeed Insights API", "Vercel"]
-  },
+  /* Products: shown in the Product tab only (not in About). Each has its own case study page.
+     links: first link is the main button. */
+  products: [
+    {
+      title: "Store Audit Checker",
+      badge: "Original idea, designed and built solo",
+      year: "2026",
+      tagline: "A free audit tool that tells Shopify store owners what is slowing their store down and how to fix it.",
+      summary:
+        "Enter a Shopify store URL and the tool tests the whole store, not just the homepage: products, collections, content pages, a blog post and the cart. In a few minutes it returns a score out of 100, section scores and a prioritised list of fixes.",
+      features: [
+        "Whole-store audit: reads the sitemap and samples about a dozen pages across every theme template",
+        "Speed and Core Web Vitals from Google PageSpeed Insights (Lighthouse 13)",
+        "Checks for render-blocking scripts and app bloat, images, SEO, mobile and accessibility",
+        "Weighted scoring across six sections, with a clear pass, warn or fail for every check",
+        "Safe server-side fetching: blocks private networks and DNS rebinding, with rate limits and caching",
+        "Exports the report to a clean A4 PDF"
+      ],
+      stack: ["React 19", "Vite", "Node.js", "Express 5", "Cheerio", "PageSpeed Insights API", "Vercel"],
+      links: [
+        { label: "Try the live tool", url: "https://store-audit-checker.vercel.app/", external: true },
+        { label: "Read the case study", url: "/store-audit-checker/" }
+      ]
+    },
+    {
+      title: "Quran Habit",
+      badge: "Android app, designed and built solo",
+      year: "2026",
+      tagline: "A mobile app that turns Quran reading into a daily habit.",
+      summary:
+        "Tiny daily goals, a live progress ring, streaks that forgive a missed day with freezes, and a weekly leaderboard with friends. Offline-first with Hive, Supabase Auth and Postgres with Row Level Security, and an installable Android APK.",
+      features: [
+        "Daily goals from 5 verses, with a live progress ring and hasanat counter",
+        "Streak freezes so one missed day does not reset your streak",
+        "Distraction-free reader with audio recitation, translations and offline use",
+        "Friends with invite codes and a weekly leaderboard"
+      ],
+      stack: ["Flutter", "Dart", "Riverpod", "Hive", "Supabase", "Android"],
+      links: [
+        { label: "Read the case study", url: "/quran-habit/" },
+        { label: "Download the APK", url: "/quran-habit/#download" }
+      ]
+    }
+  ],
 
   projects: [
     {
@@ -86,13 +103,6 @@ const PORTFOLIO = {
      preview: "assets/previews/name.webp"  -> shows a screenshot (needed for Shopify, which blocks embedding; keep it a ~960px wide WebP)
      password: only for password-protected Shopify stores. Remove the line if none. */
   liveProjects: [
-    {
-      title: "Quran Habit",
-      type: "Android app",
-      summary: "Mobile app that turns Quran reading into a daily habit: tiny daily goals, a live progress ring, streaks that forgive a missed day with freezes, and a weekly leaderboard with friends. Offline-first with Hive, Supabase Auth and Postgres with Row Level Security, and an installable Android APK. Case study and download on its own page.",
-      stack: ["Flutter", "Dart", "Riverpod", "Hive", "Supabase", "Android"],
-      url: "/quran-habit/"
-    },
     {
       title: "Kiln & Crema",
       type: "Concept",

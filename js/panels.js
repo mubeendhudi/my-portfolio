@@ -1,4 +1,4 @@
-/* Builds the About, Projects and Contact panel content from PORTFOLIO (js/data.js).
+/* Builds the About, Products and Contact panel content from PORTFOLIO (js/data.js).
    Used by the page at runtime and by scripts/prerender.js, which writes the same HTML
    into index.html so search engines and AI tools can read it without running JavaScript. */
 const Panels = (() => {
@@ -7,18 +7,13 @@ const Panels = (() => {
 
   const aboutSub = D => `${D.role} · ${D.location}`;
 
-  /* flagship, live and more-work sections, shared by the About and Projects panels */
+  /* live and more-work sections (About panel). Products have their own tab. */
   function projectSections(D) {
-    const f = D.featured;
     const work = D.projects.map(x => `<li><span class="when">${esc(x.year)}</span><div><b>${esc(x.title)}</b>
     <p>${esc(x.summary)}</p><ul>${x.points.map(pt => `<li>${esc(pt)}</li>`).join('')}</ul>${chips(x.stack)}</div></li>`).join('');
     const live = D.liveProjects.map(x => `<li><span class="when">${esc(x.type)}</span><div><b>${esc(x.title)}</b>
     <p>${esc(x.summary)}</p>${chips(x.stack)}<a class="p-out" href="${esc(x.url)}" target="_blank" rel="noopener">Open ${esc(x.title)} ↗</a>${x.source ? ` <a class="p-out" href="${esc(x.source)}" target="_blank" rel="noopener">Source code ↗</a>` : ''}${x.password ? ` <span class="where">(password ${esc(x.password)})</span>` : ''}</div></li>`).join('');
     return `
-    <section class="p-sec"><h3>// flagship: ${esc(f.title.toLowerCase())}</h3><p>${esc(f.tagline)}</p><p>${esc(f.summary)}</p>
-      <ul style="margin:8px 0 0 16px">${f.features.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-      <div style="margin-top:10px">${chips(f.stack)}</div>
-      <a class="p-out" href="${esc(f.url)}" target="_blank" rel="noopener">Try ${esc(f.title)} ↗</a>${f.caseStudy ? ` <a class="p-out" href="${esc(f.caseStudy)}">Read the case study →</a>` : ''}</section>
     <section class="p-sec"><h3>// live projects</h3><ul class="tl">${live}</ul></section>
     <section class="p-sec"><h3>// more work</h3><ul class="tl">${work}</ul></section>`;
   }
@@ -45,11 +40,16 @@ const Panels = (() => {
     </section>`;
   }
 
-  function projects(D) {
-    return `${projectSections(D)}
-    <section class="p-sec p-btns">
-      <button class="p-btn ghost" type="button" data-open="pContact">Contact me →</button>
-    </section>`;
+  function products(D) {
+    const items = D.products.map(x => {
+      const [main, ...rest] = x.links;
+      const a = (l, cls) => `<a class="${cls}" href="${esc(l.url)}"${l.external ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)}${l.external ? ' ↗' : ' →'}</a>`;
+      return `<section class="p-sec"><h3>// ${esc(x.title.toLowerCase())}</h3><p><b>${esc(x.badge)}</b> · ${esc(x.year)}</p><p>${esc(x.tagline)}</p><p>${esc(x.summary)}</p>
+      <ul style="margin:8px 0 0 16px">${x.features.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      <div style="margin-top:10px">${chips(x.stack)}</div>
+      <div class="p-btns" style="margin-top:14px">${a(main, 'p-btn')}${rest.map(l => a(l, 'p-btn ghost')).join('')}</div></section>`;
+    }).join('');
+    return items;
   }
 
   function contactLinks(D) {
@@ -64,7 +64,7 @@ const Panels = (() => {
   }
 
   /* element id -> inner HTML */
-  const slots = D => ({ pAboutSub: esc(aboutSub(D)), aboutBody: about(D), projectsBody: projects(D), contactLinks: contactLinks(D) });
+  const slots = D => ({ pAboutSub: esc(aboutSub(D)), aboutBody: about(D), productsBody: products(D), contactLinks: contactLinks(D) });
 
   return { slots, esc };
 })();

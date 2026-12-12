@@ -1322,8 +1322,19 @@ renderPanels();
 
 /* nav: keep an even gap between tags whatever their text width (uppercase, fonts loading) */
 function placeNav() {
-  const gap = innerWidth <= 820 ? 6 : Math.max(10, 18 * Math.min(innerWidth / 1440, innerHeight / 900));
   const t2 = $('t2'), t3 = $('t3'), t4 = $('t4'), t5 = $('t5');
+  if (innerWidth <= 820) {
+    /* phones: one row, the same gap between all four tags, 12px side margins */
+    const row = [t5, t2, t3, t4], m = 12;
+    const w = row.map(t => t.getBoundingClientRect().width);   // fractional widths, so the gaps come out exactly equal
+    const gap = Math.max(4, (innerWidth - 2 * m - w.reduce((n, v) => n + v, 0)) / (row.length - 1));
+    let x = m;
+    row.forEach((t, i) => { t.style.left = x + 'px'; t.style.right = 'auto'; x += w[i] + gap; });
+    return;
+  }
+  /* desktop: even gap between tags whatever their text width (uppercase, fonts loading) */
+  const gap = Math.max(10, 18 * Math.min(innerWidth / 1440, innerHeight / 900));
+  t3.style.left = t4.style.left = t4.style.right = '';
   t2.style.left = (t5.offsetLeft + t5.offsetWidth + gap) + 'px';
   t3.style.right = (innerWidth - t4.offsetLeft + gap) + 'px';
 }

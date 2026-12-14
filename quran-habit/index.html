@@ -13,7 +13,11 @@
 <meta property="og:title" content="Quran Habit: a Flutter and Supabase app for daily Quran reading">
 <meta property="og:description" content="Small goals, forgiving streaks and friends. Case study and Android APK download.">
 <meta property="og:url" content="https://mubeenyousaf.site/quran-habit/">
-<meta property="og:image" content="https://mubeenyousaf.site/assets/quran-habit/home.jpg">
+<meta property="og:image" content="https://mubeenyousaf.site/assets/quran-habit/social-banner.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quran Habit: small steps of Quran, every single day">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f7a5c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,6 +117,25 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .steps{margin:0;padding-left:20px;color:var(--mute)}
 .steps li{margin-bottom:8px}
 .note{font-size:14px;color:var(--mute);margin-top:14px}
+details.wrap>summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none}
+details.wrap>summary::-webkit-details-marker{display:none}
+details.wrap>summary h2{margin:0}
+details.wrap>summary::after{content:"+";font:600 32px Outfit,sans-serif;color:var(--gold)}
+details.wrap[open]>summary::after{content:"\2212"}
+details.wrap[open]>summary{margin-bottom:14px}
+.stackband{padding-block:28px}
+.news{margin:0;padding-left:20px;columns:2;column-gap:48px}
+.news li{margin-bottom:8px;break-inside:avoid}
+.faq{margin-top:20px;border-top:1px solid var(--line);max-width:760px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{margin:10px 0 0;color:var(--mute)}
+.dl a:not(.btn){color:light-dark(#0b5a45,#7ddcb8)}
+.dl h3.sp{margin-top:24px}
+summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sticky{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translate(-50%,200%);z-index:5;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s,visibility .25s;visibility:hidden}
+.sticky.show{transform:translate(-50%,0);visibility:visible}
+footer{padding-bottom:88px!important}
 footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px}
 
 @media(max-width:860px){
@@ -123,6 +146,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px}
 .tags{margin-bottom:28px}
 }
 @media(max-width:560px){
+.news{columns:1}
 .grid{grid-template-columns:minmax(0,1fr)}
 .row{grid-template-columns:minmax(0,1fr);gap:2px}
 }
@@ -142,8 +166,8 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px}
       <div class="tags"><span>Flutter</span><span>Supabase</span><span>Riverpod</span><span>Hive</span><span>Android</span></div>
     </div>
     <div class="phones">
-      <div class="phone"><img src="/assets/quran-habit/reader.jpg" alt="Reader screen showing Al-Fatihah verses with a hasanat counter"></div>
-      <div class="phone"><img src="/assets/quran-habit/home.jpg" alt="Home screen with daily goal progress ring, streak, freezes and hasanat"></div>
+      <div class="phone"><img src="/assets/quran-habit/reader-1.2.jpg" alt="Reader screen showing Al-Fatihah verses with a hasanat counter"></div>
+      <div class="phone"><img src="/assets/quran-habit/home-1.2.jpg" alt="Home screen with daily goal ring, streak, freezes, hasanat and the next prayer time"></div>
     </div>
   </div>
 </header>
@@ -153,7 +177,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px}
     <div class="fig"><b>5 verses</b><span>Smallest daily goal, about 2 minutes</span></div>
     <div class="fig"><b>6,236</b><span>Verses tracked across the whole Quran</span></div>
     <div class="fig"><b>8</b><span>Achievement badges</span></div>
-    <div class="fig"><b>v1.0</b><span>Signed Android release</span></div>
+    <div class="fig"><b>v1.2.0</b><span>Signed release, Android 7.0 or newer</span></div>
   </div>
 </section>
 
@@ -178,7 +202,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px}
 <section class="band gal" aria-labelledby="g">
   <div class="wrap">
     <h2 id="g">Inside the app</h2>
-    <p class="lead">Real screenshots from the release build on an Android phone.</p>
+    <p class="lead">Screenshots from version 1.2.0 on an Android phone.</p>
     <div class="strip" id="strip"></div>
     <div class="nav"><button id="prev" aria-label="Previous screenshot">&#8592;</button><button id="next" aria-label="Next screenshot">&#8594;</button></div>
   </div>
@@ -191,18 +215,19 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px}
   </div>
 </section>
 
-<section class="band stackband">
-  <div class="wrap">
-    <h2>Tech stack</h2>
-    <p class="lead">Chosen for smooth animations, offline use and a secure backend on a free tier.</p>
-    <div class="rows" id="stack"></div>
-  </div>
-</section>
-
 <section class="band">
   <div class="wrap">
-    <h2>Technical highlights</h2>
-    <div class="hl" id="hl"></div>
+    <h2>What’s new in 1.2.0</h2>
+    <ul class="news">
+      <li>Namaz reminders with adjustable or custom times</li>
+      <li>Qibla compass</li>
+      <li>Tajweed colors</li>
+      <li>Special goals such as Ramadan, and milestone celebrations</li>
+      <li>Smart reminders when your streak is at risk</li>
+      <li>Friend reactions, plus removing or blocking a friend</li>
+      <li>One-tap in-app updates</li>
+      <li>Delete your account from Settings</li>
+    </ul>
   </div>
 </section>
 
@@ -210,15 +235,16 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px}
   <div class="wrap">
     <div>
       <h2 id="dl-h">Download the app</h2>
-      <p class="lead">Quran Habit is an Android app, installed from an APK file. iOS is planned.</p>
+      <p class="lead">Quran Habit is a free Android app, installed from an APK file. iOS is planned.</p>
       <ul class="meta">
-        <li><span>File</span><b>QuranHabit.apk</b></li>
-        <li><span>Version</span><b>1.0.0</b></li>
-        <li><span>Size</span><b>57.89 MB</b></li>
-        <li><span>Platform</span><b>Android</b></li>
+        <li><span>Version</span><b>1.2.0</b></li>
+        <li><span>Requires</span><b>Android 7.0 or newer</b></li>
+        <li><span>Size, most phones</span><b>21.9 MB</b></li>
+        <li><span>Size, all-in-one file</span><b>60.3 MB</b></li>
       </ul>
-      <a class="btn" href="https://www.mediafire.com/file/m6763nxl3jjc571/QuranHabit.apk/file" target="_blank" rel="noopener">Download APK (57.89 MB)</a>
-      <p class="note">The file is hosted on MediaFire, which opens in a new tab. Its download button is on that page.</p>
+      <p><a class="btn" href="https://gftpbipqfbwwljwrvngo.supabase.co/storage/v1/object/public/releases/QuranHabit-1.2.0-arm64.apk">Download APK (21.9 MB)</a></p>
+      <p class="note">Direct download with no ads. This file is for 64-bit phones, which covers most Android phones from recent years.</p>
+      <p class="note">Did not install? Try the <a href="https://gftpbipqfbwwljwrvngo.supabase.co/storage/v1/object/public/releases/QuranHabit-1.2.0-armv7.apk">version for older 32-bit phones (20.0 MB)</a> or the <a href="https://www.mediafire.com/file/m6763nxl3jjc571/QuranHabit.apk/file" target="_blank" rel="noopener">all-in-one APK (60.3 MB, on MediaFire, which shows ads)</a>.</p>
     </div>
     <div>
       <h3>How to install</h3>
@@ -228,9 +254,61 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px}
         <li>Tap Install, then open Quran Habit.</li>
         <li>You can start reading straight away. An account is optional.</li>
       </ol>
-      <p class="note">This is a direct APK release, not a Play Store listing, so Android shows a standard warning for apps installed outside the store.</p>
     </div>
   </div>
+</section>
+
+<section class="band" aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 id="faq-h">Questions</h2>
+    <div class="faq">
+      <details><summary>Is it free?</summary><p>Yes. Quran Habit is free to download and use.</p></details>
+      <details><summary>Does it work offline?</summary><p>Reading progress is saved on your phone, and chapters and audio you have already loaded or downloaded work without internet. Signing in, syncing, friends, updates and loading new content need a connection.</p></details>
+      <details><summary>Why does Android warn me?</summary><p>The app is installed from an APK file rather than the Play Store, so Android shows its standard warning for any app installed that way.</p></details>
+      <details><summary>Do I need an account?</summary><p>No. Guest mode works fully. An account lets you keep your progress on a new phone and add friends.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band dl" aria-labelledby="pr-h">
+  <div class="wrap">
+    <div>
+      <h2 id="pr-h">Privacy</h2>
+      <h3>What an account stores</h3>
+      <p>Your email address, display name and invite code; your daily reading (verses, time and hasanat), goal, special goal, streak and freezes; your last reading position; and your friends, reactions and blocks. Friends can see your display name and your leaderboard progress.</p>
+      <h3>Location</h3>
+      <p>Used to calculate prayer times and the Qibla direction. It stays on your phone and is not uploaded.</p>
+      <h3>Deleting your account</h3>
+      <p>Go to Settings and choose Delete account. This permanently removes your account, reading history, streak and friends.</p>
+    </div>
+    <div>
+      <h3>Why the app asks for permissions</h3>
+      <ul class="steps">
+        <li><b>Notifications:</b> reading and prayer reminders.</li>
+        <li><b>Location:</b> prayer times and the Qibla compass.</li>
+        <li><b>Alarms:</b> so prayer reminders arrive on time.</li>
+        <li><b>Install updates:</b> so a new version can be installed from inside the app.</li>
+      </ul>
+      <h3 class="sp">Report a problem</h3>
+      <p>Found a bug or something wrong in the text? Email me with your phone model and what happened.</p>
+      <p><a class="btn" href="mailto:mubeenyousaf577@gmail.com?subject=Quran%20Habit%201.2.0%3A%20problem&amp;body=Phone%20model%3A%0AAndroid%20version%3A%0AWhat%20happened%3A%0A">Report a problem</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band stackband">
+  <details class="wrap">
+    <summary><h2>Tech stack</h2></summary>
+    <p class="lead">Chosen for smooth animations, offline use and a secure backend on a free tier.</p>
+    <div class="rows" id="stack"></div>
+  </details>
+</section>
+
+<section class="band">
+  <details class="wrap">
+    <summary><h2>Technical highlights</h2></summary>
+    <div class="hl" id="hl"></div>
+  </details>
 </section>
 
 <section class="band role">
@@ -239,22 +317,29 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:28px 16px}
       <h2>My role</h2>
       <p class="lead">Designed and built the app end to end: product concept, UX and visual design, Flutter front end, Supabase database and security rules, transactional email setup, app icon and the Android release.</p>
     </div>
-    <div class="status"><b>Live on Android</b>Version 1.0.0, installable as an APK. iOS planned.</div>
+    <div class="status"><b>Live on Android</b>Version 1.2.0, installable as an APK. iOS planned.</div>
   </div>
 </section>
 
-<footer>Quran Habit · Built with Flutter and Supabase · <a href="/" style="color:inherit">Back to portfolio</a></footer>
+<footer>Quran Habit 1.2.0 · Built with Flutter and Supabase · <a href="/" style="color:inherit">Back to portfolio</a></footer>
+
+<a class="btn sticky" id="sticky" href="#download">Download</a>
 
 <script>
 {
+const sticky=document.getElementById('sticky');
+/* show once the hero's own button has scrolled away, hide while the download section is on screen */
+const seen=new Map(),watch=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting));sticky.classList.toggle('show',![...seen.values()].some(Boolean))});
+document.querySelectorAll('.hero .btn,#download').forEach(el=>watch.observe(el));
 const shots=[
- ['onboarding','Onboarding','Pick a goal that feels easy, no account needed'],
- ['home','Today','Daily goal ring, streak, freezes and Continue Reading'],
- ['reader','Reader','Arabic text, audio, bookmarks and live hasanat'],
+ ['home','Today','Daily goal ring, streak, next prayer and special goals'],
+ ['reader','Reader','Arabic text, audio, bookmarks and hasanat'],
+ ['prayer','Namaz reminders','Prayer times, per-prayer timing and calculation method'],
+ ['qibla','Qibla compass','Direction of the Qibla from your location'],
  ['stats','Stats','Weekly chart, Quran journey and badges'],
- ['settings','Settings','Goals, daily reminder, translation and account']];
+ ['settings','Settings','Goals, daily reminder and account']];
 const strip=document.getElementById('strip');
-strip.innerHTML=shots.map(([f,t,d])=>`<figure class="shot"><div class="phone"><img src="/assets/quran-habit/${f}.jpg" alt="${t} screen" loading="lazy"></div><figcaption><b>${t}</b><span>${d}</span></figcaption></figure>`).join('');
+strip.innerHTML=shots.map(([f,t,d])=>`<figure class="shot"><div class="phone"><img src="/assets/quran-habit/${f}-1.2.jpg" alt="${t} screen" loading="lazy"></div><figcaption><b>${t}</b><span>${d}</span></figcaption></figure>`).join('');
 const go=dir=>{const w=strip.querySelector('.shot').offsetWidth+20;strip.scrollBy({left:dir*w})};
 document.getElementById('prev').onclick=()=>go(-1);
 document.getElementById('next').onclick=()=>go(1);
@@ -268,9 +353,16 @@ const feats=[
  ['Guest first','Fully usable without an account. Signing up uploads all local progress.'],
  ['Accounts','Email sign-up with confirmation, login and password reset that open straight into the app.'],
  ['Stats and badges','Week and month charts, a journey through all 6,236 verses and 8 badges.'],
- ['Daily reminders','A local notification at the time you choose.'],
+ ['Daily, smart and prayer reminders','A daily reminder at your time, a gentle evening nudge when your goal is not done and streak freezes are low, and reminders for the five prayers.'],
+ ['Namaz reminders','Calculated prayer times with a choice of method. Remind before or after each prayer, or set your own times.'],
+ ['Qibla compass','Points to the Qibla from your location, and shows the bearing if your phone has no compass.'],
+ ['Tajweed colors','Colour-coded recitation rules in the Arabic text.'],
+ ['Special goals and milestones','Set a goal for a period such as Ramadan and celebrate the milestones you reach.'],
  ['Works offline','Chapters and audio are cached after first load, with a storage manager.'],
- ['Friends and leaderboard','Invite codes, editable display names and a weekly ranking.']];
+ ['Friends and leaderboard','Invite codes, editable display names and a weekly ranking.'],
+ ['Encouragement','Send a friend a quick reaction. You can also remove or block a friend.'],
+ ['One-tap updates','The app tells you when a new version is out and installs it from inside the app.'],
+ ['Delete your account','Remove your account and its data yourself from Settings.']];
 document.getElementById('feats').innerHTML=feats.map(([t,d])=>`<div class="feat"><h3>${t}</h3><p>${d}</p></div>`).join('');
 
 const stack=[

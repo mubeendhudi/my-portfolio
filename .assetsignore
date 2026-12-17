@@ -1,0 +1,7 @@
+# Files Cloudflare should not publish as part of the site
+wrangler.jsonc
+.assetsignore
+.wrangler
+.claude
+netlify.toml
+scripts
